@@ -112,6 +112,10 @@ export function cleanCameras(raw: unknown[]): { cameras: Camera[]; dropped: Drop
   return { cameras, dropped }
 }
 
+export function districtName(id: DistrictId): string {
+  return DISTRICTS.find((d) => d.id === id)?.name ?? ''
+}
+
 export function countByDistrict(cameras: readonly Camera[]): Record<DistrictId, number> {
   const counts = Object.fromEntries(DISTRICTS.map((d) => [d.id, 0])) as Record<DistrictId, number>
   for (const c of cameras) counts[c.districtId]++

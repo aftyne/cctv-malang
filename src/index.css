@@ -1,1 +1,53 @@
 @import 'tailwindcss';
+
+/* Stop scroll inside or over the open viewer from scrolling the page behind it. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Map markers. Sized for touch: 36px visible, Leaflet adds no extra hit area. */
+.camera-marker {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.camera-cluster {
+  display: grid;
+  place-items: center;
+  border: 3px solid rgb(255 255 255 / 0.9);
+  border-radius: 9999px;
+  background: #0f172a;
+  color: #fff;
+  font: 700 13px/1 ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.camera-marker:focus-visible,
+.camera-cluster:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Cluster split/merge animation (leaflet.markercluster 2.0 ships no layout CSS). */
+@media (prefers-reduced-motion: no-preference) {
+  .leaflet-cluster-anim .leaflet-marker-icon,
+  .leaflet-cluster-anim .leaflet-marker-shadow {
+    transition:
+      transform 0.3s ease-out,
+      opacity 0.3s ease-in;
+  }
+  .leaflet-cluster-spider-leg {
+    transition:
+      stroke-dashoffset 0.3s ease-out,
+      stroke-opacity 0.3s ease-in;
+  }
+}
