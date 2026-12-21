@@ -1,5 +1,9 @@
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { FEATURED_CAMERA_ID } from '../data/featured.ts'
 import { DISTRICTS, districtName, type Camera, type DistrictId } from '../lib/cameras.ts'
+import StarIcon from './StarIcon.tsx'
+
+export type ListTab = 'semua' | 'favorit'
 
 interface Props {
   query: string
@@ -13,7 +17,18 @@ interface Props {
   results: readonly Camera[]
   total: number
   onSelect: (camera: Camera) => void
+  tab: ListTab
+  onTabChange: (tab: ListTab) => void
+  favoriteIds: ReadonlySet<string>
+  /** False when localStorage is blocked: stars are hidden and the Favorit tab says why. */
+  favoritesAvailable: boolean
+  onToggleFavorite: (camera: Camera) => void
 }
+
+const TABS: { id: ListTab; label: string }[] = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'favorit', label: 'Favorit' },
+]
 
 const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900'
 
@@ -28,11 +43,20 @@ export default function CameraPanel({
   results,
   total,
   onSelect,
+  tab,
+  onTabChange,
+  favoriteIds,
+  favoritesAvailable,
+  onToggleFavorite,
 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const tabRefs = useRef(new Map<ListTab, HTMLButtonElement>())
   const listId = useId()
   const inputId = useId()
+  const tabIdPrefix = useId()
+  const onFavorites = tab === 'favorit'
 
   const changeQuery = (value: string) => {
     onQueryChange(value)
@@ -44,8 +68,39 @@ export default function CameraPanel({
     inputRef.current?.focus()
   }
 
+  const selectTab = (next: ListTab) => {
+    onTabChange(next)
+    setExpanded(true)
+  }
+
+  // Tabs pattern: arrow keys move between tabs and select them.
+  const onTabKeyDown = (e: KeyboardEvent) => {
+    const index = TABS.findIndex((t) => t.id === tab)
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    const target = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : step ? (index + step + TABS.length) % TABS.length : -1
+    if (target < 0) return
+    e.preventDefault()
+    selectTab(TABS[target].id)
+    tabRefs.current.get(TABS[target].id)?.focus()
+  }
+
+  const toggleFavorite = (camera: Camera, index: number) => {
+    onToggleFavorite(camera)
+    // On the Favorit tab unstarring removes the row; keep focus in the list instead of dropping it on <body>.
+    if (!onFavorites || !favoriteIds.has(camera.id)) return
+    requestAnimationFrame(() => {
+      const stars = listRef.current?.querySelectorAll<HTMLButtonElement>('[data-star]') ?? []
+      const next = stars[Math.min(index, stars.length - 1)] ?? tabRefs.current.get('favorit')
+      next?.focus()
+    })
+  }
+
+  const unit = onFavorites ? 'favorit' : 'kamera'
   const filtered = results.length !== total
   const where = district === null ? '' : ` di Kec. ${districtName(district)}`
+  const emptyMessage = !resultsQuery.trim()
+    ? `Tidak ada ${unit}${where}.`
+    : `Tidak ada ${unit} untuk '${resultsQuery.trim()}'${where}.`
 
   return (
     <aside
@@ -53,6 +108,37 @@ export default function CameraPanel({
       className="relative z-10 -mt-4 flex max-h-[60dvh] flex-col rounded-t-2xl bg-white shadow-[0_-2px_12px_rgb(15_23_42/0.15)] lg:mt-0 lg:max-h-none lg:w-96 lg:shrink-0 lg:rounded-none lg:border-r lg:border-slate-200 lg:shadow-none"
     >
       <div className="flex flex-col gap-2 border-b border-slate-200 px-4 pt-3 pb-2">
+        <div role="tablist" aria-label="Daftar" className="flex gap-1 rounded-lg bg-slate-100 p-1" onKeyDown={onTabKeyDown}>
+          {TABS.map((t) => {
+            const selected = tab === t.id
+            return (
+              <button
+                key={t.id}
+                ref={(el) => {
+                  if (el) tabRefs.current.set(t.id, el)
+                  else tabRefs.current.delete(t.id)
+                }}
+                id={`${tabIdPrefix}-${t.id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={listId}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => selectTab(t.id)}
+                className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md text-sm font-semibold ${FOCUS_RING} ${
+                  selected ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {t.id === 'favorit' && <StarIcon filled={selected && favoritesAvailable} size={16} />}
+                {t.label}
+                {t.id === 'favorit' && favoritesAvailable && favoriteIds.size > 0 && (
+                  <span className="rounded-full bg-slate-200 px-1.5 text-xs tabular-nums">{favoriteIds.size}</span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
         <div role="search" className="relative">
           <label htmlFor={inputId} className="sr-only">
             Cari kamera
@@ -137,10 +223,12 @@ export default function CameraPanel({
           <p role="status" className="text-sm text-slate-700" data-testid="camera-total">
             {filtered ? (
               <>
-                <strong className="font-semibold text-slate-900">{results.length}</strong> dari {total} kamera
+                <strong className="font-semibold text-slate-900">{results.length}</strong> dari {total} {unit}
               </>
             ) : (
-              <>{total} kamera</>
+              <>
+                {total} {unit}
+              </>
             )}
           </p>
           <button
@@ -167,14 +255,22 @@ export default function CameraPanel({
         </div>
       </div>
 
-      <div id={listId} className={`min-h-0 flex-1 overflow-y-auto overscroll-contain ${expanded ? 'block' : 'hidden'} lg:block`}>
-        {results.length === 0 ? (
+      <div
+        ref={listRef}
+        id={listId}
+        role="tabpanel"
+        aria-labelledby={`${tabIdPrefix}-${tab}`}
+        className={`min-h-0 flex-1 overflow-y-auto overscroll-contain ${expanded ? 'block' : 'hidden'} lg:block`}
+      >
+        {onFavorites && !favoritesAvailable ? (
+          <p className="px-6 py-10 text-center text-sm text-slate-700">
+            Favorit tidak tersedia: browser ini memblokir penyimpanan lokal.
+          </p>
+        ) : onFavorites && favoriteIds.size === 0 ? (
+          <p className="px-6 py-10 text-center text-sm text-slate-700">Belum ada favorit. Ketuk ★ di kamera mana pun.</p>
+        ) : results.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
-            <p className="text-sm text-slate-700">
-              {resultsQuery.trim() === ''
-                ? `Tidak ada kamera${where}.`
-                : `Tidak ada kamera untuk '${resultsQuery.trim()}'${where}.`}
-            </p>
+            <p className="text-sm text-slate-700">{emptyMessage}</p>
             {resultsQuery.trim() !== '' && (
               <button
                 type="button"
@@ -186,22 +282,44 @@ export default function CameraPanel({
             )}
           </div>
         ) : (
-          <ul aria-label="Daftar kamera" className="divide-y divide-slate-100">
-            {results.map((camera) => (
-              <li key={camera.id}>
-                <button
-                  type="button"
-                  onClick={() => onSelect(camera)}
-                  className="flex w-full flex-col gap-0.5 px-4 py-3 text-left hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
-                >
-                  <span className="text-sm font-semibold text-slate-900">{camera.name}</span>
-                  <span className="line-clamp-1 text-xs text-slate-600">
-                    Kec. {districtName(camera.districtId)}
-                    {camera.address && ` · ${camera.address}`}
-                  </span>
-                </button>
-              </li>
-            ))}
+          <ul aria-label={onFavorites ? 'Daftar kamera favorit' : 'Daftar kamera'} className="divide-y divide-slate-100">
+            {results.map((camera, index) => {
+              const starred = favoriteIds.has(camera.id)
+              return (
+                <li key={camera.id} className="flex">
+                  <button
+                    type="button"
+                    onClick={() => onSelect(camera)}
+                    className="flex min-w-0 flex-1 flex-col gap-0.5 py-3 pl-4 text-left hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
+                  >
+                    <span className="text-sm font-semibold text-slate-900">
+                      {camera.name}
+                      {camera.id === FEATURED_CAMERA_ID && (
+                        <span className="ml-2 inline-block rounded bg-amber-100 px-1.5 py-px align-[1px] text-[11px] font-semibold text-amber-900">
+                          Video contoh
+                        </span>
+                      )}
+                    </span>
+                    <span className="line-clamp-1 text-xs text-slate-600">
+                      Kec. {districtName(camera.districtId)}
+                      {camera.address && ` · ${camera.address}`}
+                    </span>
+                  </button>
+                  {favoritesAvailable && (
+                    <button
+                      type="button"
+                      data-star
+                      aria-pressed={starred}
+                      aria-label={`Favorit: ${camera.name}`}
+                      onClick={() => toggleFavorite(camera, index)}
+                      className="grid w-12 shrink-0 place-items-center hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
+                    >
+                      <StarIcon filled={starred} />
+                    </button>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         )}
       </div>

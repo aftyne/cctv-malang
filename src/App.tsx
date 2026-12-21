@@ -1,35 +1,69 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CameraMap, { type CameraMapHandle } from './components/CameraMap.tsx'
-import CameraPanel from './components/CameraPanel.tsx'
+import CameraPanel, { type ListTab } from './components/CameraPanel.tsx'
 import CameraViewer from './components/CameraViewer.tsx'
+import ToastRegion from './components/ToastRegion.tsx'
 import { snapshot } from './data/index.ts'
 import { countByDistrict, formatSnapshotDate, type Camera, type DistrictId } from './lib/cameras.ts'
+import { cameraShareUrl, readCameraParam, withCameraParam } from './lib/deepLink.ts'
+import { useFavorites } from './lib/favorites.ts'
 import { buildSearchIndex, filterByDistrict, searchCameras } from './lib/search.ts'
+import { browserShareEnv, shareOrCopy } from './lib/share.ts'
 import { useDebouncedValue } from './lib/useDebouncedValue.ts'
+import { useToast } from './lib/useToast.ts'
 
 const ATTRIBUTION = `Data: ${snapshot.source} · Data per ${formatSnapshotDate(snapshot.snapshotDate)}`
 const SEARCH_INDEX = buildSearchIndex(snapshot.cameras)
 const SEARCH_DEBOUNCE_MS = 150
+const CAMERA_BY_ID = new Map(snapshot.cameras.map((c) => [c.id, c]))
 
-function isViewerEntry(state: unknown): boolean {
-  return typeof state === 'object' && state !== null && 'viewer' in state
+/** The camera id of a history entry pushed by openCamera, or null for any other entry. */
+function viewerEntry(state: unknown): string | null {
+  if (typeof state !== 'object' || state === null || !('viewer' in state)) return null
+  return typeof state.viewer === 'string' ? state.viewer : null
+}
+
+interface StartLink {
+  id: string
+  camera: Camera | null
+}
+
+// The ?cam=<id> the page was opened with: a shared link, or a reload with the viewer open.
+function readStartLink(): StartLink | null {
+  const id = readCameraParam(location.search)
+  return id === null ? null : { id, camera: CAMERA_BY_ID.get(id) ?? null }
 }
 
 export default function App() {
-  const [selected, setSelected] = useState<Camera | null>(null)
+  const [startLink] = useState(readStartLink)
+  const [selected, setSelected] = useState<Camera | null>(() => startLink?.camera ?? null)
   const [query, setQuery] = useState('')
   const [district, setDistrict] = useState<DistrictId | null>(null)
+  const [tab, setTab] = useState<ListTab>('semua')
   const mapRef = useRef<CameraMapHandle>(null)
+  const pendingFit = useRef<readonly Camera[] | null>(null)
+  const deepLinkHandled = useRef(false)
+  const favorites = useFavorites()
+  const { toast, showToast } = useToast()
+
+  // Stored ids of cameras no longer in the snapshot are ignored, not deleted.
+  const favoriteIds = useMemo(() => new Set(favorites.ids.filter((id) => CAMERA_BY_ID.has(id))), [favorites.ids])
 
   // Typing waits 150 ms; clearing the box applies at once.
   const resultsQuery = useDebouncedValue(query, SEARCH_DEBOUNCE_MS, query.trim() === '')
-  const matches = useMemo(() => searchCameras(SEARCH_INDEX, resultsQuery), [resultsQuery])
+  const searched = useMemo(() => searchCameras(SEARCH_INDEX, resultsQuery), [resultsQuery])
+  // The Favorit tab narrows the same search and district filter to starred cameras; the map shows what the list shows.
+  const matches = useMemo(
+    () => (tab === 'favorit' ? searched.filter((c) => favoriteIds.has(c.id)) : searched),
+    [searched, tab, favoriteIds],
+  )
   const counts = useMemo(() => countByDistrict(matches), [matches])
   const visible = useMemo(() => filterByDistrict(matches, district), [matches, district])
 
-  // The open viewer owns one history entry, so the browser Back button closes it.
+  // The open viewer owns one history entry with the camera's ?cam= address, so the browser Back button closes it
+  // and the address bar always holds a link to what's on screen.
   const openCamera = useCallback((camera: Camera) => {
-    history.pushState({ viewer: camera.id }, '')
+    history.pushState({ viewer: camera.id }, '', withCameraParam(location.href, camera.id))
     setSelected(camera)
   }, [])
 
@@ -45,21 +79,78 @@ export default function App() {
     setDistrict(next)
     // Fit to what the map will show; if the search leaves nothing there, fit to the whole district instead.
     const shown = filterByDistrict(matches, next)
-    mapRef.current?.fitTo(shown.length > 0 ? shown : filterByDistrict(snapshot.cameras, next))
+    pendingFit.current = shown.length > 0 ? shown : filterByDistrict(snapshot.cameras, next)
   }
+
+  const changeTab = (next: ListTab) => {
+    setTab(next)
+    if (next === 'favorit') {
+      const starred = filterByDistrict(snapshot.cameras.filter((c) => favoriteIds.has(c.id)), district)
+      pendingFit.current = starred
+    }
+  }
+
+  const toggleFavorite = useCallback(
+    (camera: Camera) => {
+      if (!favorites.toggle(camera.id)) showToast('Favorit gagal disimpan')
+    },
+    [favorites, showToast],
+  )
+
+  const shareCamera = useCallback(
+    async (camera: Camera) => {
+      const result = await shareOrCopy(
+        { title: `${camera.name} · Pantau Malang`, text: `Kamera ${camera.name}`, url: cameraShareUrl(location.origin, camera.id) },
+        browserShareEnv(),
+      )
+      if (result === 'copied') showToast('Tautan disalin')
+      else if (result === 'failed') showToast('Tautan gagal disalin')
+    },
+    [showToast],
+  )
+
+  // Fit only after CameraMap has swapped in the new markers (child effects run first). Swapping them during the
+  // zoom animation leaves markercluster blind to markers that start outside the old view.
+  useEffect(() => {
+    if (!pendingFit.current) return
+    mapRef.current?.fitTo(pendingFit.current)
+    pendingFit.current = null
+  })
 
   // Runs however the dialog closed (X, Esc, backdrop, Android back gesture or browser Back).
   const handleClosed = useCallback(() => {
     setSelected(null)
-    if (isViewerEntry(history.state)) history.back()
+    if (viewerEntry(history.state) !== null) history.back()
   }, [])
 
   useEffect(() => {
-    if (isViewerEntry(history.state)) history.replaceState(null, '') // stale entry after a reload
-    const onPopState = () => setSelected(null)
+    const onPopState = (e: PopStateEvent) => {
+      // Back closes the viewer; Forward reopens it.
+      const id = viewerEntry(e.state)
+      setSelected(id === null ? null : (CAMERA_BY_ID.get(id) ?? null))
+    }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  // Opened from a ?cam= link: put a plain map entry underneath the viewer's entry, so Back from the shared camera
+  // lands on the map instead of leaving the site. The ref keeps StrictMode's second run from doing it twice.
+  useEffect(() => {
+    if (deepLinkHandled.current) return
+    deepLinkHandled.current = true
+    if (startLink === null) {
+      if (viewerEntry(history.state) !== null) history.replaceState(null, '') // stale entry, address already clean
+      return
+    }
+    history.replaceState(null, '', withCameraParam(location.href, null))
+    if (startLink.camera) {
+      history.pushState({ viewer: startLink.id }, '', withCameraParam(location.href, startLink.id))
+      mapRef.current?.flyTo(startLink.camera)
+    } else {
+      // Shown after mount, not as initial state: a live region only announces text added once it's on the page.
+      showToast('Kamera tidak ditemukan')
+    }
+  }, [startLink, showToast])
 
   return (
     <div className="flex h-dvh flex-col bg-slate-50 text-slate-900">
@@ -83,8 +174,13 @@ export default function App() {
           onDistrictChange={changeDistrict}
           counts={counts}
           results={visible}
-          total={snapshot.cameras.length}
+          total={tab === 'favorit' ? favoriteIds.size : snapshot.cameras.length}
           onSelect={selectFromList}
+          tab={tab}
+          onTabChange={changeTab}
+          favoriteIds={favoriteIds}
+          favoritesAvailable={favorites.available}
+          onToggleFavorite={toggleFavorite}
         />
         <div className="relative isolate min-h-0 flex-1">
           <CameraMap
@@ -97,7 +193,15 @@ export default function App() {
         </div>
       </main>
 
-      <CameraViewer camera={selected} onClosed={handleClosed} />
+      <ToastRegion toast={selected ? null : toast} />
+      <CameraViewer
+        camera={selected}
+        onClosed={handleClosed}
+        isFavorite={selected !== null && favoriteIds.has(selected.id)}
+        onToggleFavorite={favorites.available ? toggleFavorite : undefined}
+        onShare={shareCamera}
+        toast={toast}
+      />
     </div>
   )
 }
