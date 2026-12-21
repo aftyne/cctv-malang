@@ -1,7 +1,7 @@
 import * as L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { MarkerClusterGroup } from 'leaflet.markercluster'
-import { useEffect, useReducer, useRef } from 'react'
+import { useEffect, useImperativeHandle, useReducer, useRef, type Ref } from 'react'
 import type { Camera } from '../lib/cameras.ts'
 import { initialTileState, tileReducer } from '../lib/tileStatus.ts'
 
@@ -33,16 +33,38 @@ function clusterIcon(count: number): L.DivIcon {
   })
 }
 
-interface Props {
-  cameras: readonly Camera[]
-  attribution: string
-  onSelect: (camera: Camera) => void
+// Close enough to see the street; markercluster still spreads cameras that share an intersection.
+const FOCUS_ZOOM = 18
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export default function CameraMap({ cameras, attribution, onSelect }: Props) {
+export interface CameraMapHandle {
+  /** Move to one camera and make sure its marker is shown, not hidden in a cluster. */
+  flyTo: (camera: Camera) => void
+  /** Fit the view to a set of cameras. */
+  fitTo: (cameras: readonly Camera[]) => void
+}
+
+interface Props {
+  cameras: readonly Camera[]
+  /** The subset currently shown on the map (search and district filter applied). */
+  visible: readonly Camera[]
+  attribution: string
+  onSelect: (camera: Camera) => void
+  ref?: Ref<CameraMapHandle>
+}
+
+export default function CameraMap({ cameras, visible, attribution, onSelect, ref }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const tileLayerRef = useRef<L.TileLayer | null>(null)
+  const mapRef = useRef<L.Map | null>(null)
+  const groupRef = useRef<MarkerClusterGroup<L.Marker> | null>(null)
+  const markersRef = useRef(new Map<string, L.Marker>())
+  const pendingRevealRef = useRef<(() => void) | null>(null)
   const onSelectRef = useRef(onSelect)
+  const visibleRef = useRef(visible)
   const [tiles, dispatch] = useReducer(tileReducer, initialTileState)
 
   useEffect(() => {
@@ -79,6 +101,7 @@ export default function CameraMap({ cameras, attribution, onSelect }: Props) {
       clusterLabel: (cluster) => `${cluster.getChildCount()} kamera, perbesar peta`,
       iconCreateFunction: (cluster) => clusterIcon(cluster.getChildCount()),
     })
+    const markers = new Map<string, L.Marker>()
     for (const camera of cameras) {
       const marker = L.marker([camera.lat, camera.lng], { icon: cameraIcon(camera.name), keyboard: true })
       marker.on('click', () => onSelectRef.current(camera))
@@ -89,19 +112,74 @@ export default function CameraMap({ cameras, attribution, onSelect }: Props) {
         key.preventDefault()
         onSelectRef.current(camera)
       })
-      group.addLayer(marker)
+      markers.set(camera.id, marker)
     }
+    group.addLayers(visibleRef.current.flatMap((c) => markers.get(c.id) ?? []))
     // markercluster 2.0 ships Leaflet 2 types; at runtime it is a valid Leaflet 1.9 layer.
     map.addLayer(group as unknown as L.Layer)
     map.fitBounds(bounds, { padding: [24, 24] })
 
+    mapRef.current = map
+    groupRef.current = group
+    markersRef.current = markers
+
+    // The bottom sheet grows and shrinks the map; Leaflet only tracks window resizes on its own.
+    const resizeObserver = new ResizeObserver(() => map.invalidateSize())
+    resizeObserver.observe(container)
+
     if (import.meta.env.DEV) Object.assign(window, { __pantau: { map, group } })
 
     return () => {
+      resizeObserver.disconnect()
       map.remove()
       tileLayerRef.current = null
+      mapRef.current = null
+      groupRef.current = null
+      pendingRevealRef.current = null
     }
   }, [cameras, attribution])
+
+  // Swap the markers in the cluster group whenever the filter changes. addLayers never animates, so this stays fast.
+  useEffect(() => {
+    visibleRef.current = visible
+    const group = groupRef.current
+    if (!group) return
+    const markers = markersRef.current
+    group.clearLayers()
+    group.addLayers(visible.flatMap((c) => markers.get(c.id) ?? []))
+  }, [visible])
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      flyTo(camera) {
+        const map = mapRef.current
+        const group = groupRef.current
+        const marker = markersRef.current.get(camera.id)
+        if (!map || !group || !marker) return
+
+        if (pendingRevealRef.current) map.off('moveend', pendingRevealRef.current)
+        const reveal = () => {
+          pendingRevealRef.current = null
+          if (group.hasLayer(marker)) group.zoomToShowLayer(marker)
+        }
+        pendingRevealRef.current = reveal
+        map.once('moveend', reveal)
+
+        const target = L.latLng(camera.lat, camera.lng)
+        const zoom = Math.max(map.getZoom(), FOCUS_ZOOM)
+        if (prefersReducedMotion()) map.setView(target, zoom, { animate: false })
+        else map.flyTo(target, zoom, { duration: 0.8 })
+      },
+      fitTo(targets) {
+        const map = mapRef.current
+        if (!map || targets.length === 0) return
+        const bounds = L.latLngBounds(targets.map((c) => [c.lat, c.lng]))
+        map.fitBounds(bounds, { padding: [32, 32], maxZoom: 17, animate: !prefersReducedMotion() })
+      },
+    }),
+    [],
+  )
 
   const retry = () => {
     dispatch('retry')

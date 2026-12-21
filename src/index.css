@@ -51,3 +51,10 @@ dialog::backdrop {
       stroke-opacity 0.3s ease-in;
   }
 }
+
+/* The bottom sheet overlaps the map by 1rem for its rounded top; keep the attribution and controls above it. */
+@media (width < 64rem) {
+  .leaflet-bottom {
+    bottom: 1rem;
+  }
+}
