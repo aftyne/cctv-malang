@@ -1,0 +1,1998 @@
+{
+  "snapshotDate": "2026-12-21",
+  "source": "Diskominfo Kota Malang",
+  "cameras": [
+    {
+      "id": "dc916a79-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jembatan TunggulMas",
+      "address": "Jl. Raya Tlogomas",
+      "lat": -7.926098,
+      "lng": 112.601983,
+      "districtId": 5
+    },
+    {
+      "id": "dd409d01-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl .Tumenggung Suryo Arah Selatan",
+      "address": "Jl. Raden Tumenggung Suryo No.70, Purwantoro, Kec. Blimbing, Kota Malang, Jawa Timur 65122, Indonesia",
+      "lat": -7.961043,
+      "lng": 112.641963,
+      "districtId": 1
+    },
+    {
+      "id": "dd40545e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl .Tumenggung Suryo Arah Utara",
+      "address": "Jl. Raden Tumenggung Suryo No.70, Purwantoro, Kec. Blimbing, Kota Malang, Jawa Timur 65122, Indonesia",
+      "lat": -7.961011,
+      "lng": 112.641981,
+      "districtId": 1
+    },
+    {
+      "id": "dc910486-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl Basuki Rachmad Kayutangan Zebra Cross",
+      "address": "Jl. Basuki Rachmad",
+      "lat": -7.978921,
+      "lng": 112.629449,
+      "districtId": 2
+    },
+    {
+      "id": "dd4075de-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl Kyai Tamin Arah Timur",
+      "address": "JL. Kapt. P. Tendean 1D No. 108, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.987375,
+      "lng": 112.630333,
+      "districtId": 2
+    },
+    {
+      "id": "dc91457e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl MT Haryono Arah Barat",
+      "address": "Jl. MT. Haryono No.73, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145, Indonesia",
+      "lat": -7.943272,
+      "lng": 112.610474,
+      "districtId": 5
+    },
+    {
+      "id": "dc90c8ed-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl Pasar Besar Arah Timur",
+      "address": "Jl. Pasar Besar No.78, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.985986,
+      "lng": 112.633406,
+      "districtId": 2
+    },
+    {
+      "id": "dd4066eb-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl Retawu Arah Museum",
+      "address": "Jl Retawu I",
+      "lat": -7.971774,
+      "lng": 112.621444,
+      "districtId": 2
+    },
+    {
+      "id": "dc917a79-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl Tlogomas Arah Timur",
+      "address": "Jl. Raya Tlogomas No.83, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.924216,
+      "lng": 112.599156,
+      "districtId": 5
+    },
+    {
+      "id": "dd406a91-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl Veteran Depan Matos",
+      "address": "Jl Veteran I",
+      "lat": -7.957468,
+      "lng": 112.61884,
+      "districtId": 2
+    },
+    {
+      "id": "dc913936-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl.  Merdeka Barat",
+      "address": "Jl. Kauman No.6, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.983174,
+      "lng": 112.629919,
+      "districtId": 2
+    },
+    {
+      "id": "dd40625b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. A Yani Arah Selatan (Masjid Sabilillah)",
+      "address": "Jl. A. Yani No.26f, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.941906,
+      "lng": 112.642108,
+      "districtId": 1
+    },
+    {
+      "id": "dc90e80d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. A Yani Arah Utara (Masjid Sabilillah)",
+      "address": "Jl. A. Yani No.19, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65125, Indonesia",
+      "lat": -7.941592,
+      "lng": 112.642251,
+      "districtId": 1
+    },
+    {
+      "id": "dc9126c2-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. A Yani Utara",
+      "address": "Taman kendedes, Jl. A. Yani No.252, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.925433,
+      "lng": 112.651025,
+      "districtId": 1
+    },
+    {
+      "id": "dc90e65f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. A. Yani Arah Selatan (Fly Over)",
+      "address": "KPRI Yustisia Pengadilan Negeri Malang, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.929433,
+      "lng": 112.648849,
+      "districtId": 1
+    },
+    {
+      "id": "dc91367b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. A. Yani Arah Utara",
+      "address": "Jl. Jend. Ahmad Yani Utara No.21, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.929258,
+      "lng": 112.648772,
+      "districtId": 1
+    },
+    {
+      "id": "dd409bee-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ade Irma Suryani Arah Barat",
+      "address": "Jl. Kyai H. Wahid Hasyim No.30, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.984616,
+      "lng": 112.628751,
+      "districtId": 2
+    },
+    {
+      "id": "dc91768c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ade Irma Suryani Arah Timur",
+      "address": "Jl. Ade Irma Suryani No.32, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65123, Indonesia",
+      "lat": -7.984653,
+      "lng": 112.628845,
+      "districtId": 2
+    },
+    {
+      "id": "dd408585-0892-11f1-a5f4-bc2411b5911e",
+      "name": "JL. Ade Irma Suryani Arah Timur",
+      "address": "Jalan Tumapel No.142, Kauman, Klojen, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.984102,
+      "lng": 112.626265,
+      "districtId": 2
+    },
+    {
+      "id": "dd406398-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Agus Salim Arah Barat",
+      "address": "Jl. Agus Salim No.25, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.984336,
+      "lng": 112.633793,
+      "districtId": 2
+    },
+    {
+      "id": "dc914e48-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Agus Salim Arah Timur",
+      "address": "Jl. Agus Salim No.6, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.983651,
+      "lng": 112.63132,
+      "districtId": 2
+    },
+    {
+      "id": "dd4080df-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Agus Salim Arah Timur",
+      "address": "Jl. Agus Salim No.6, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.983513,
+      "lng": 112.63137,
+      "districtId": 2
+    },
+    {
+      "id": "dc915c08-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ahmad Yani Arah Selatan",
+      "address": "Jl. A. Yani No.62, RW.02, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.940817,
+      "lng": 112.642659,
+      "districtId": 1
+    },
+    {
+      "id": "dc90efdf-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ahmad Yani Arah Utara",
+      "address": "Jl. A. Yani No.37, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.940643,
+      "lng": 112.642632,
+      "districtId": 1
+    },
+    {
+      "id": "dd4078e7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. AR. Hakim Arah Timur",
+      "address": "Jl. AR. Hakim Arah Timur",
+      "lat": -7.980842,
+      "lng": 112.627316,
+      "districtId": 2
+    },
+    {
+      "id": "dc9129c9-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Arif Margono Arah Selatan",
+      "address": "Jl. Yulius Usman No.55, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.985182,
+      "lng": 112.624704,
+      "districtId": 2
+    },
+    {
+      "id": "dc916053-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Arif Margono Arah Selatan",
+      "address": "Jl. Arif Margono No.31D, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.984146,
+      "lng": 112.626111,
+      "districtId": 2
+    },
+    {
+      "id": "dc90ccd5-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Arif Margono Arah Utara",
+      "address": "Jl. Arif Margono No.58, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.98665,
+      "lng": 112.623482,
+      "districtId": 2
+    },
+    {
+      "id": "dc91707c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Aris Munandar Arah Barat",
+      "address": "Jl. Aries Munandar No.30, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.981635,
+      "lng": 112.634664,
+      "districtId": 2
+    },
+    {
+      "id": "dc90e199-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Aris Munandar Arah Timur",
+      "address": "Jl. Zainul Arifin No.1, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.981728,
+      "lng": 112.634883,
+      "districtId": 2
+    },
+    {
+      "id": "dd404f81-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Arjuno Arah Utara (BRI Kawi)",
+      "address": "Jl. Kawi No.7, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.979803,
+      "lng": 112.626194,
+      "districtId": 2
+    },
+    {
+      "id": "dd404f1a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Bandung Arah Barat (Bundaran UKS)",
+      "address": "Jl. Bandung No.1, Penanggungan, Kec. Klojen, Kota Malang, Jawa Timur 65113, Indonesia",
+      "lat": -7.962267,
+      "lng": 112.625647,
+      "districtId": 2
+    },
+    {
+      "id": "dc916a0e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Basuki Rahmat Arah Selatan",
+      "address": "Jl. Polowijen II No.314, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.9744,
+      "lng": 112.629794,
+      "districtId": 2
+    },
+    {
+      "id": "dc916f9a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Basuki Rahmat Arah Selatan",
+      "address": "Jl. Jenderal Basuki Rahmat No.64A, RW.3, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.976557,
+      "lng": 112.629385,
+      "districtId": 2
+    },
+    {
+      "id": "dd407fd0-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Basuki Rahmat Arah Selatan",
+      "address": "Jl. Jenderal Basuki Rahmat No.4, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.980602,
+      "lng": 112.630555,
+      "districtId": 2
+    },
+    {
+      "id": "dd405958-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Basuki Rahmat arah utara",
+      "address": "Jl. Jenderal Basuki Rahmat No.6e, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.980202,
+      "lng": 112.630391,
+      "districtId": 2
+    },
+    {
+      "id": "dd407715-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Basuki Rahmat Arah Utara",
+      "address": "Jl. Semeru No.4, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.976215,
+      "lng": 112.629378,
+      "districtId": 2
+    },
+    {
+      "id": "dc912e4d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Bendungan Sutami Arah Selatan",
+      "address": "Jl. Bendungan Sutami No.1, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65115, Indonesia",
+      "lat": -7.956783,
+      "lng": 112.612931,
+      "districtId": 5
+    },
+    {
+      "id": "dc90c792-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Borobudur Arah Barat",
+      "address": "Jl. A. Yani No.17, RW.02, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.941695,
+      "lng": 112.642035,
+      "districtId": 1
+    },
+    {
+      "id": "dd4060b3-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Borobudur Arah Timur",
+      "address": "Jl. Sudimoro No.67, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142, Indonesia",
+      "lat": -7.939091,
+      "lng": 112.633163,
+      "districtId": 5
+    },
+    {
+      "id": "dd407bbf-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Brigjend Slamet Riadi Arah Barat",
+      "address": "Jl. Brigjend Slamet Riadi No.2a, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.974257,
+      "lng": 112.629766,
+      "districtId": 2
+    },
+    {
+      "id": "dd409873-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Bromo Arah Utara",
+      "address": "Jl. Bromo No.29, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.975882,
+      "lng": 112.626751,
+      "districtId": 2
+    },
+    {
+      "id": "dc916c32-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Bromo Arah Utara (GKI Bromo)",
+      "address": "Jl. Bromo No.14-4, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.979072,
+      "lng": 112.625266,
+      "districtId": 2
+    },
+    {
+      "id": "dc91828e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Candi Panggung Arah selatan",
+      "address": "Jl. Simpang Akordeon No.1b, Tunggulwulung, Kec. Lowokwaru, Kota Malang, Jawa Timur 65143, Indonesia",
+      "lat": -7.933137,
+      "lng": 112.613305,
+      "districtId": 5
+    },
+    {
+      "id": "dd407360-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Cengger Ayam Arah Utara",
+      "address": "Jl. Kalpataru No.16, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.950689,
+      "lng": 112.631635,
+      "districtId": 5
+    },
+    {
+      "id": "dd405e3f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Cokroaminoto Arah Utara",
+      "address": "Jl. Patimura No.69-71, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973395,
+      "lng": 112.636676,
+      "districtId": 2
+    },
+    {
+      "id": "bc846306-5335-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Bratan Arah Barat",
+      "address": "Jl. Danau Bratan Arah Barat",
+      "lat": -7.975503,
+      "lng": 112.661567,
+      "districtId": 3
+    },
+    {
+      "id": "1cec17b4-5333-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Bratan Arah Timur",
+      "address": "Jl. Danau Bratan Arah Timur",
+      "lat": -7.97562,
+      "lng": 112.661755,
+      "districtId": 3
+    },
+    {
+      "id": "dd406c04-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Kerinci Arah Selatan",
+      "address": "Jl. Danau Yamur No.1, Sawojajar, Kedungkandang, Malang, Keduyo, Sawojajar, Kec. Kedungkandang, Malang, Jawa Timur 65154, Indonesia",
+      "lat": -7.971238,
+      "lng": 112.663988,
+      "districtId": 3
+    },
+    {
+      "id": "dc916eb9-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Kerinci Arah Utara",
+      "address": "C2/F17, Jl. Danau Kerinci Raya, Keduyo, Sawojajar, Pakis, Malang City, East Java 65154, Indonesia",
+      "lat": -7.971234,
+      "lng": 112.664118,
+      "districtId": 3
+    },
+    {
+      "id": "dc91804f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Kerinci Arah Utara",
+      "address": "Jl. Danau Kerinci Raya No.1, Lesanpuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.978997,
+      "lng": 112.659652,
+      "districtId": 3
+    },
+    {
+      "id": "dc917311-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Toba Arah Barat",
+      "address": "Jl. Danau Kerinci Raya No.1, Lesanpuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.979087,
+      "lng": 112.659539,
+      "districtId": 3
+    },
+    {
+      "id": "dd409a93-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Toba Arah Barat",
+      "address": "Jl. Raya Ki Ageng Gribig No.mor 2, Madyopuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.980716,
+      "lng": 112.662708,
+      "districtId": 3
+    },
+    {
+      "id": "dc917ef3-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Toba Arah Timur",
+      "address": "Jl. Danau Kerinci Raya, Perumahan Sawojajar, Lesanpuro, Kedungkandang, Malang City, East Java 65139, Indonesia",
+      "lat": -7.979106,
+      "lng": 112.659684,
+      "districtId": 3
+    },
+    {
+      "id": "dd40953e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Danau Toba Arah Timur",
+      "address": "Jl. Simpang Ranugrati No.5d, Lesanpuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.980996,
+      "lng": 112.653771,
+      "districtId": 3
+    },
+    {
+      "id": "dd405f7c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Dieng Arah Timur",
+      "address": "Jl. Galunggung No.2, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65146, Indonesia",
+      "lat": -7.973291,
+      "lng": 112.613292,
+      "districtId": 2
+    },
+    {
+      "id": "dc91085f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gadang Pasar Arah Timur",
+      "address": "XJGH+V49 TAMAN GADANG, Jl. Gadang Bumiayu, Gadang, Kec. Sukun, Kota Malang, Jawa Timur 65149, Indonesia",
+      "lat": -8.022779,
+      "lng": 112.627737,
+      "districtId": 4
+    },
+    {
+      "id": "dd404dca-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gajayana Arah Selatan",
+      "address": "Jl. Gajayana No.12, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.947012,
+      "lng": 112.608708,
+      "districtId": 5
+    },
+    {
+      "id": "dc90d79b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gajayana Arah Selatan (Sardo)",
+      "address": "Jl. Gajayana No.25, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.947285,
+      "lng": 112.608828,
+      "districtId": 5
+    },
+    {
+      "id": "dd403e54-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gajayana Arah Utara (Sardo)",
+      "address": "Jl. Gajayana No.Kav. 14, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145, Indonesia",
+      "lat": -7.946984,
+      "lng": 112.608897,
+      "districtId": 5
+    },
+    {
+      "id": "dd40695b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Galunggung Arah Utara",
+      "address": "Jl. Galunggung No.76c, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115, Indonesia",
+      "lat": -7.96718,
+      "lng": 112.613596,
+      "districtId": 2
+    },
+    {
+      "id": "dd408468-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Galunggung Arah Utara",
+      "address": "Jl. Galunggung No.74, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115, Indonesia",
+      "lat": -7.966941,
+      "lng": 112.613556,
+      "districtId": 2
+    },
+    {
+      "id": "dd4098d2-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Galunggung Arah Utara",
+      "address": "Jl. Dieng No.32, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115, Indonesia",
+      "lat": -7.972986,
+      "lng": 112.61314,
+      "districtId": 2
+    },
+    {
+      "id": "dd404d43-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Galungung Arah Selatan",
+      "address": "Jl. Galunggung No.58g, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115, Indonesia",
+      "lat": -7.967402,
+      "lng": 112.613509,
+      "districtId": 2
+    },
+    {
+      "id": "dd4042d7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gatot Subroto Arah Selatan",
+      "address": "Indiana Guna Aneka Warna, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.980999,
+      "lng": 112.637894,
+      "districtId": 1
+    },
+    {
+      "id": "dd404569-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gatot Subroto Arah Selatan",
+      "address": "Jl. Gatot Subroto No.38, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.983209,
+      "lng": 112.637013,
+      "districtId": 1
+    },
+    {
+      "id": "dc9186fc-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gatot Subroto Arah Utara",
+      "address": "Jl. Pasar Besar No.167, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.987024,
+      "lng": 112.635728,
+      "districtId": 2
+    },
+    {
+      "id": "dd407ea8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gatot Subroto Arah Utara (Jembatan Brantas)",
+      "address": "Jl. Gatot Subroto No.1, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.982962,
+      "lng": 112.63708,
+      "districtId": 1
+    },
+    {
+      "id": "dd40992f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Gribig Arah Utara (Jembatan)",
+      "address": "Jl. Mayjen Sungkono No.38, Kedungkandang, Kec. Kedungkandang, Kota Malang, Jawa Timur 65136, Indonesia",
+      "lat": -7.994,
+      "lng": 112.647736,
+      "districtId": 3
+    },
+    {
+      "id": "dc91844a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Halmahera Arah Selatan",
+      "address": "Jl. Halmahera No.56, Ciptomulyo, Kec. Sukun, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.99239,
+      "lng": 112.628291,
+      "districtId": 4
+    },
+    {
+      "id": "dd405dda-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Halmahera Arah Selatan",
+      "address": "Jl. Halmahera No.9, Ciptomulyo, Kec. Sukun, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.991245,
+      "lng": 112.628793,
+      "districtId": 4
+    },
+    {
+      "id": "dd405531-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Hasyim Ashari Arah Selatan",
+      "address": "Jl. Hasyim Ashari Arah Selatan",
+      "lat": -7.981001,
+      "lng": 112.627649,
+      "districtId": 2
+    },
+    {
+      "id": "dc917846-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Husni Tamrin Arah Utara",
+      "address": "Jl. Patimura No.22, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973158,
+      "lng": 112.634603,
+      "districtId": 2
+    },
+    {
+      "id": "dc91700b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Selatan",
+      "address": "3, Apotek Kimia Farma, Jl. Besar Ijen No.88, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.963513,
+      "lng": 112.625381,
+      "districtId": 2
+    },
+    {
+      "id": "dd40604d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Selatan",
+      "address": "Jl. Buring No.60, RW.3, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65112, Indonesia",
+      "lat": -7.968793,
+      "lng": 112.623922,
+      "districtId": 2
+    },
+    {
+      "id": "dc910f3d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Selatan (Simpang Balapan)",
+      "address": "Jl. Simpang Balapan No.1, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.965447,
+      "lng": 112.625263,
+      "districtId": 2
+    },
+    {
+      "id": "dc90d0fd-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Utara",
+      "address": "Jl. Kawi No.46, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.975591,
+      "lng": 112.620729,
+      "districtId": 2
+    },
+    {
+      "id": "dc917234-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Utara",
+      "address": "JL Ijen, No 90-92, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.968742,
+      "lng": 112.623687,
+      "districtId": 2
+    },
+    {
+      "id": "dd4059bf-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Utara",
+      "address": "Jl. Besar Ijen No.30a, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.972034,
+      "lng": 112.621876,
+      "districtId": 2
+    },
+    {
+      "id": "dd407f72-0892-11f1-a5f4-bc2411b5911e",
+      "name": "JL. Ijen Arah Utara",
+      "address": "Jl. Ijen No.89, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65113, Indonesia",
+      "lat": -7.963312,
+      "lng": 112.625408,
+      "districtId": 2
+    },
+    {
+      "id": "dc915d35-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ijen Arah Utara (Poltekes)",
+      "address": "Politeknik Kesehatan Kemenkes Malang, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.965573,
+      "lng": 112.624863,
+      "districtId": 2
+    },
+    {
+      "id": "dc914d1e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "JL. Ir. Rais Arah Timur",
+      "address": "Jl. I.R. Rais No.569, Tanjungrejo, Kec. Sukun, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.983525,
+      "lng": 112.614445,
+      "districtId": 4
+    },
+    {
+      "id": "dd406680-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jaksa Agung Suprapto Arah Selatan",
+      "address": "Jl. Jaksa Agung Suprapto No.19b, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65112, Indonesia",
+      "lat": -7.972604,
+      "lng": 112.630817,
+      "districtId": 2
+    },
+    {
+      "id": "dc9148ec-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jaksa Agung Suprapto Arah Timur",
+      "address": "Jl. Jaksa Agung Suprapto No.72AB, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur 65112, Indonesia",
+      "lat": -7.964775,
+      "lng": 112.634795,
+      "districtId": 2
+    },
+    {
+      "id": "dc916849-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jaksa Agung Suprapto Arah Utara",
+      "address": "Jl. Jaksa Agung Suprapto Dalam Rw. 06 No.11, RT.06, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65112, Indonesia",
+      "lat": -7.972844,
+      "lng": 112.63074,
+      "districtId": 2
+    },
+    {
+      "id": "dd409422-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jaksa Agung Suprapto Arah Utara",
+      "address": "Jl. Brigjend Slamet Riadi No.2a, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.974189,
+      "lng": 112.629863,
+      "districtId": 2
+    },
+    {
+      "id": "dd405af9-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Janti Barat Arah Timur",
+      "address": "Jl. S. Supriadi No.46, Bandungrejosari, Kec. Sukun, Kota Malang, Jawa Timur 65147, Indonesia",
+      "lat": -8.000435,
+      "lng": 112.6182,
+      "districtId": 4
+    },
+    {
+      "id": "dd405b61-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jenderal Sudirman Arah Barat",
+      "address": "Halte WR Supratman, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.966816,
+      "lng": 112.638412,
+      "districtId": 2
+    },
+    {
+      "id": "dc917b5b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jendral Sudirman Arah Selatan (smpn 5)",
+      "address": "Jl. Panglima Sudirman Utara No.38, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.967563,
+      "lng": 112.638392,
+      "districtId": 2
+    },
+    {
+      "id": "dc911cb4-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Juanda Arah Timur",
+      "address": "Jl. Ir. H. Juanda No.1b, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.983238,
+      "lng": 112.637159,
+      "districtId": 1
+    },
+    {
+      "id": "dd4070c4-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Juanda Arah Utara",
+      "address": "Jl. Muharto No.1, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.988738,
+      "lng": 112.638906,
+      "districtId": 1
+    },
+    {
+      "id": "dd407c7d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Jupri Arah Barat",
+      "address": "Jl. Jupri No.621, Tanjungrejo, Kec. Sukun, Kota Malang, Jawa Timur 65147, Indonesia",
+      "lat": -7.983572,
+      "lng": 112.614178,
+      "districtId": 4
+    },
+    {
+      "id": "dd40409d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kahuripan Arah Timur",
+      "address": "Jl. Jenderal Basuki Rahmat No.64A, RW.3, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.976402,
+      "lng": 112.629543,
+      "districtId": 2
+    },
+    {
+      "id": "dc917767-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kalpataru Arah Barat",
+      "address": "Jl. Kalpataru No.20, RW.02, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.950795,
+      "lng": 112.631467,
+      "districtId": 5
+    },
+    {
+      "id": "dd403b6a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kauman Arah Timur",
+      "address": "Jl. K.H. Hasyim Ashari No.9a, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.982514,
+      "lng": 112.627007,
+      "districtId": 2
+    },
+    {
+      "id": "dc912b43-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Barat",
+      "address": "Jl. Bareng Kartini 3D No.194, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.978103,
+      "lng": 112.623771,
+      "districtId": 2
+    },
+    {
+      "id": "dd404263-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Barat",
+      "address": "Jl. Kawi Arah Barat",
+      "lat": -7.98082,
+      "lng": 112.627627,
+      "districtId": 2
+    },
+    {
+      "id": "dd4097c1-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Barat",
+      "address": "Jl. Kawi No.46, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.975643,
+      "lng": 112.620619,
+      "districtId": 2
+    },
+    {
+      "id": "dd407d8e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Barat (BRI Kawi)",
+      "address": "Cabang Biro Perencanaan Dan Pengembangan Perusahaan, Kauman, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.979825,
+      "lng": 112.626086,
+      "districtId": 2
+    },
+    {
+      "id": "dc9100ad-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah barat (SMPN6)",
+      "address": "3, Jl. Kawi No.22 A, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.979137,
+      "lng": 112.625122,
+      "districtId": 2
+    },
+    {
+      "id": "dc9177d8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Timur",
+      "address": "Jl. Kawi No.46, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.975784,
+      "lng": 112.620656,
+      "districtId": 2
+    },
+    {
+      "id": "dc90cf9b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Timur (BRI Kawi)",
+      "address": "Jl. Kawi No.7, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.979934,
+      "lng": 112.626217,
+      "districtId": 2
+    },
+    {
+      "id": "dd40851e-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Timur (GKI Bromo)",
+      "address": "Jl. Kawi No.11, RW.3, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.979293,
+      "lng": 112.625338,
+      "districtId": 2
+    },
+    {
+      "id": "dd4076b8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kawi Arah Timur.",
+      "address": "Jalan kawi bawah 4 no 3A, Kauman, Klojen, Malang City, East Java 65116, Indonesia",
+      "lat": -7.97827,
+      "lng": 112.623978,
+      "districtId": 2
+    },
+    {
+      "id": "dd4069c3-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kebalen Wetan Arah Selatan",
+      "address": "Jl. Kebalen Wetan No.01, Kotalama, Kec. Kedungkandang, Kota Malang, Jawa Timur 65136, Indonesia",
+      "lat": -7.989049,
+      "lng": 112.638724,
+      "districtId": 3
+    },
+    {
+      "id": "dc9168c1-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kebalen Wetan Arah Timur",
+      "address": "Jl. Kolonel Sugiono No.1, Mergosono, Kec. Kedungkandang, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.993901,
+      "lng": 112.633641,
+      "districtId": 3
+    },
+    {
+      "id": "dd409e79-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kedawung Arah Timur",
+      "address": "Jl. Kalpataru No.94, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.950875,
+      "lng": 112.631725,
+      "districtId": 5
+    },
+    {
+      "id": "dd409ca5-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kertanegara Arah Barat",
+      "address": "Jl. Trunojoyo No.80a, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.97756,
+      "lng": 112.636688,
+      "districtId": 2
+    },
+    {
+      "id": "dd405c2f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kesatrian Arah Selatan",
+      "address": "Jl. Simpang Kesatrian No.6, Keduyo, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65121, Indonesia",
+      "lat": -7.977529,
+      "lng": 112.643457,
+      "districtId": 1
+    },
+    {
+      "id": "dd40959a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kesatrian Arah Utara",
+      "address": "Jl. Simpang Kesatrian No.6, Keduyo, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65121, Indonesia",
+      "lat": -7.97746,
+      "lng": 112.643493,
+      "districtId": 1
+    },
+    {
+      "id": "dc9176fa-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. KH Ahmad Dahlan Arah Timur",
+      "address": "Jl. KH Ahmad Dahlan No.2 no.568, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.984435,
+      "lng": 112.634078,
+      "districtId": 2
+    },
+    {
+      "id": "dc913172-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. KH. Hasyim Ashari Arah Selatan",
+      "address": "Gg. VI No.20, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.982688,
+      "lng": 112.626824,
+      "districtId": 2
+    },
+    {
+      "id": "dd405d72-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. KH. Hasyim Ashari Arah Utara",
+      "address": "Jl. K.H. Hasyim Ashari No.16, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.982287,
+      "lng": 112.626951,
+      "districtId": 2
+    },
+    {
+      "id": "dc90de43-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ki Ageng Gribig Arah Selatan",
+      "address": "Jl. Raya Ki Ageng Gribig No.11, Madyopuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.974509,
+      "lng": 112.67246,
+      "districtId": 3
+    },
+    {
+      "id": "dd4079ff-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ki Ageng Gribig Arah Selatan",
+      "address": "Jalan Danau Toba Blok.E 9 No.16, Sawojajar, Kedungkandang, Lesanpuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.980886,
+      "lng": 112.662616,
+      "districtId": 3
+    },
+    {
+      "id": "dd407829-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ki Ageng Gribig Arah Utara",
+      "address": "Jl. Raya Ki Ageng Gribig No.19, Madyopuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.974217,
+      "lng": 112.672595,
+      "districtId": 3
+    },
+    {
+      "id": "dc915e83-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kol Sugiono Arah Selatan",
+      "address": "Jl. Kolonel Sugiono No.229, Gadang, Kec. Sukun, Kota Malang, Jawa Timur 65148, Indonesia",
+      "lat": -8.003935,
+      "lng": 112.630406,
+      "districtId": 4
+    },
+    {
+      "id": "dd40835d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kolonel Sugiono Arah Utara",
+      "address": "Jl. Kolonel Sugiono No.229, Gadang, Kec. Sukun, Kota Malang, Jawa Timur 65148, Indonesia",
+      "lat": -8.003979,
+      "lng": 112.630396,
+      "districtId": 4
+    },
+    {
+      "id": "dc90c501-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Kyai Parseh Jaya Arah Utara",
+      "address": "Jl. Gadang Bumiayu No.8, RT.04/RW.05, Bumiayu, Kec. Kedungkandang, Kota Malang, Jawa Timur 65135, Indonesia",
+      "lat": -8.024559,
+      "lng": 112.633516,
+      "districtId": 3
+    },
+    {
+      "id": "dc917f6a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. L.A Sucipto Arah Timur",
+      "address": "Jl. A. Yani No.62, RW.02, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.940776,
+      "lng": 112.642771,
+      "districtId": 1
+    },
+    {
+      "id": "dc90da60-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. L.A Sucipto Arah Timur (Rel Kereta)",
+      "address": "Jl. Laksda Adi Sucipto No.36a, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.941594,
+      "lng": 112.644323,
+      "districtId": 1
+    },
+    {
+      "id": "dd409d5a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. LA Sucipto Arah Barat (Perbatasan)",
+      "address": "Jl. Raya Wendit Barat No.458, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.950165,
+      "lng": 112.664179,
+      "districtId": 1
+    },
+    {
+      "id": "dd4094e5-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. LA Sucipto Arah Timur (Perbatasan)",
+      "address": "Jl. Raya Wendit Barat No.1, Lowoksoro, Mangliawan, Kec. Pakis, Kota Malang, Jawa Timur 65154, Indonesia",
+      "lat": -7.950296,
+      "lng": 112.664673,
+      "districtId": 3
+    },
+    {
+      "id": "dd40947c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Laksda Adi Sucipto Arah Barat",
+      "address": "Jl. Laksda Adi Sucipto No.151, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.943681,
+      "lng": 112.648125,
+      "districtId": 1
+    },
+    {
+      "id": "dd404394-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Laksda Adi Sucipto Arah Timur",
+      "address": "Jl. Laksda Adi Sucipto No.161, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.94379,
+      "lng": 112.648361,
+      "districtId": 1
+    },
+    {
+      "id": "dc911d24-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Langsep Arah Selatan",
+      "address": "Jl. Dieng No.27d, Bareng, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.973514,
+      "lng": 112.613061,
+      "districtId": 2
+    },
+    {
+      "id": "dc90d2c2-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Letjend Sutoyo Arah Selatan (Hotel Savana)",
+      "address": "Jl. Letjen Sutoyo No.27c, RW.3, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.962093,
+      "lng": 112.636167,
+      "districtId": 2
+    },
+    {
+      "id": "dd405bc7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Letjend Sutoyo Arah Utara",
+      "address": "Jl. Letjen Sutoyo No.3b, Lowokwaru, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.964264,
+      "lng": 112.635085,
+      "districtId": 5
+    },
+    {
+      "id": "dd407a5a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Majapahit Arah Utara",
+      "address": "3, Jl. MGR Sugiyopranoto No.3A, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.980242,
+      "lng": 112.630896,
+      "districtId": 2
+    },
+    {
+      "id": "dc917bcb-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Martadinata Arah Selatan",
+      "address": "Jl. Martadinata No.1, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.987265,
+      "lng": 112.635636,
+      "districtId": 1
+    },
+    {
+      "id": "dd404037-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Martadinata Arah Utara",
+      "address": "Jl. Kolonel Sugiono No.1, Mergosono, Kec. Kedungkandang, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.993825,
+      "lng": 112.63356,
+      "districtId": 3
+    },
+    {
+      "id": "dc916ae8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjen Sungkono Arah Selatan",
+      "address": "Jl. Mayjen Sungkono No.13b, RT.04/RW.05, Wonokoyo, Kec. Kedungkandang, Kota Malang, Jawa Timur 65135, Indonesia",
+      "lat": -8.026682,
+      "lng": 112.642856,
+      "districtId": 3
+    },
+    {
+      "id": "dc90e366-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjen Sungkono Arah Selatan (Gor Ken Arok)",
+      "address": "Jalan Mayjend Sungkono (Depan Gor Ken Arok), Bumiayu, Kedungkandang,, Buring, Kec. Kedungkandang, Kota Malang, Jawa Timur 65135, Indonesia",
+      "lat": -8.013324,
+      "lng": 112.643535,
+      "districtId": 3
+    },
+    {
+      "id": "dd405c98-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjen Sungkono Arah Selatan (Jembatan)",
+      "address": "Jl. Raya Ki Ageng Gribig No.31, Kedungkandang, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.993903,
+      "lng": 112.647805,
+      "districtId": 3
+    },
+    {
+      "id": "dd407509-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjen Wiyono Arah Timur",
+      "address": "Jl. Kesatrian No.2, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65123, Indonesia",
+      "lat": -7.977525,
+      "lng": 112.643522,
+      "districtId": 1
+    },
+    {
+      "id": "dd40981c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjend Sungkono Arah Selatan (Block Office)",
+      "address": "Tlogowaru, Tlogowaru, Kec. Kedungkandang, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -8.032624,
+      "lng": 112.642626,
+      "districtId": 3
+    },
+    {
+      "id": "dc9173f6-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjend Sungkono Arah Utara (Block Office)",
+      "address": "depan perkantoran terpadu, pertigaan, Jl. Mayjen Sungkono, Wonokoyo, Kec. Kedungkandang, Kota Malang, Jawa Timur 65132, Indonesia",
+      "lat": -8.032436,
+      "lng": 112.642652,
+      "districtId": 3
+    },
+    {
+      "id": "dd40653a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mayjend Sungkono Arah Utara (Gor Ken Arok)",
+      "address": "Jl. Mayjen Sungkono No.17, Buring, Kec. Kedungkandang, Kota Malang, Jawa Timur 65136, Indonesia",
+      "lat": -8.013264,
+      "lng": 112.643535,
+      "districtId": 3
+    },
+    {
+      "id": "dc90edcd-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Melati Arah Selatan",
+      "address": "Jl. Melati No.1, RW.02, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.951523,
+      "lng": 112.631636,
+      "districtId": 5
+    },
+    {
+      "id": "dd404ead-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Merbabu Arah Selatan",
+      "address": "Jl. Panggung No.2A, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.965863,
+      "lng": 112.625369,
+      "districtId": 2
+    },
+    {
+      "id": "dc90d9c7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Merdeka Barat Arah Utara",
+      "address": "Jl. Kauman No.6, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.983009,
+      "lng": 112.629991,
+      "districtId": 2
+    },
+    {
+      "id": "dc90e9f0-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Merdeka Timur Arah Selatan",
+      "address": "Jl. Merdeka Timur No.2a, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.98199,
+      "lng": 112.631667,
+      "districtId": 2
+    },
+    {
+      "id": "dd4043fa-0892-11f1-a5f4-bc2411b5911e",
+      "name": "JL. Merdeka Utara Arah Timur",
+      "address": "Jl. Jenderal Basuki Rahmat No.1, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.981556,
+      "lng": 112.630197,
+      "districtId": 2
+    },
+    {
+      "id": "dc90c117-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Merdeka Utara Arah Utara",
+      "address": "Jl. Merdeka Timur, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.981779,
+      "lng": 112.631746,
+      "districtId": 2
+    },
+    {
+      "id": "dd40611f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "JL. Merdeka Utara Arah Utara",
+      "address": "Jl. Jenderal Basuki Rahmat No.1, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.981575,
+      "lng": 112.630424,
+      "districtId": 2
+    },
+    {
+      "id": "dd4056dd-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Mergan Lori Arah Selatan",
+      "address": "Jl. I.R. Rais No.570, Tanjungrejo, Kec. Sukun, Kota Malang, Jawa Timur 65146, Indonesia",
+      "lat": -7.983568,
+      "lng": 112.614292,
+      "districtId": 4
+    },
+    {
+      "id": "dd4061f4-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. MT. Haryono Arah Barat",
+      "address": "Jl. MT. Haryono No.35, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145, Indonesia",
+      "lat": -7.949672,
+      "lng": 112.6152,
+      "districtId": 5
+    },
+    {
+      "id": "dc911f36-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Muharto Arah Barat",
+      "address": "Jl. Muharto No.26, Kedungkandang, Kec. Kedungkandang, Kota Malang, Jawa Timur 65137, Indonesia",
+      "lat": -7.99391,
+      "lng": 112.647685,
+      "districtId": 3
+    },
+    {
+      "id": "dd40964b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Muharto Arah Timur",
+      "address": "Jl. Muharto No.1, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.988914,
+      "lng": 112.638887,
+      "districtId": 1
+    },
+    {
+      "id": "dc9110c3-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Nusakambangan Arah Timur",
+      "address": "Jl. Nusakambangan No.2, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.986564,
+      "lng": 112.623556,
+      "districtId": 2
+    },
+    {
+      "id": "dc90e7a2-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Pahlawan Trip",
+      "address": "3, Jl. Pahlawan Trip No.2, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65112, Indonesia",
+      "lat": -7.968472,
+      "lng": 112.623146,
+      "districtId": 2
+    },
+    {
+      "id": "dc916dd9-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panglima Sudirman Arah Selatan",
+      "address": "Halte WR Supratman, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.967154,
+      "lng": 112.638253,
+      "districtId": 2
+    },
+    {
+      "id": "dd4063ff-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panglima Sudirman Arah Utara",
+      "address": "Jl. Patimura No.111, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973408,
+      "lng": 112.638488,
+      "districtId": 2
+    },
+    {
+      "id": "dd40445b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panjaitan Arah Timur",
+      "address": "Jl. MT. Haryono No.12, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65113, Indonesia",
+      "lat": -7.95,
+      "lng": 112.615554,
+      "districtId": 5
+    },
+    {
+      "id": "dc9102df-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panji Suroso Arah Selatan",
+      "address": "Jl. Raden Panji Suroso No.8g, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.932375,
+      "lng": 112.649898,
+      "districtId": 1
+    },
+    {
+      "id": "dd407d34-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panji Suroso Arah Selatan",
+      "address": "JL. R. Panji Suroso No.18, Malang, East Java 65125, Polowijen, Blimbing, Malang City, East Java 65126, Indonesia",
+      "lat": -7.930328,
+      "lng": 112.650739,
+      "districtId": 1
+    },
+    {
+      "id": "dc912545-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panji Suroso Arah Timur",
+      "address": "Jl. Raden Panji Suroso No.8g, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.93229,
+      "lng": 112.64992,
+      "districtId": 1
+    },
+    {
+      "id": "dc90c95c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Panji Suroso Arah Utara",
+      "address": "Jl. Raden Panji Suroso No.8g, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.932236,
+      "lng": 112.649937,
+      "districtId": 1
+    },
+    {
+      "id": "dd409268-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Pasar Besar Arah Barat",
+      "address": "Jl. Pasar Besar No.163, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.986982,
+      "lng": 112.635454,
+      "districtId": 2
+    },
+    {
+      "id": "dc9139a4-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Pasar Besar Arah Timur",
+      "address": "Jl. Pasar Besar No.12, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65118, Indonesia",
+      "lat": -7.985256,
+      "lng": 112.631109,
+      "districtId": 2
+    },
+    {
+      "id": "dc90d6cd-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Patimura Arah Barat",
+      "address": "JL. Trunojoyo No. 46, Malang - East Java, Klojen, Malang City, East Java 65111, Indonesia",
+      "lat": -7.973421,
+      "lng": 112.636623,
+      "districtId": 2
+    },
+    {
+      "id": "dc9156d1-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Patimura Arah Barat",
+      "address": "Jl. Patimura No.22, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973162,
+      "lng": 112.63455,
+      "districtId": 2
+    },
+    {
+      "id": "dc91599b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Patimura Arah Barat",
+      "address": "Jl. Patimura No.1 A, RW.3, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.971339,
+      "lng": 112.633203,
+      "districtId": 2
+    },
+    {
+      "id": "dc911beb-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Patimura Arah Selatan",
+      "address": "Jl. Patimura IV No.268, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.971305,
+      "lng": 112.633292,
+      "districtId": 2
+    },
+    {
+      "id": "dd409988-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Patimura Arah Timur",
+      "address": "Jl. Patimura No.22, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973193,
+      "lng": 112.634613,
+      "districtId": 2
+    },
+    {
+      "id": "dc910d0b-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Intan Arah Barat",
+      "address": "Jl. Raden Intan No.5, RT.02, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.9302,
+      "lng": 112.650624,
+      "districtId": 1
+    },
+    {
+      "id": "dd4067bf-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Intan Arah Barat",
+      "address": "Jl. Raden Intan No.7, Arjosari, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.933046,
+      "lng": 112.658083,
+      "districtId": 1
+    },
+    {
+      "id": "dc90d437-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Intan Arah Timur",
+      "address": "Jl. Raden Intan No.1, Arjosari, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.933142,
+      "lng": 112.65815,
+      "districtId": 1
+    },
+    {
+      "id": "dd4053f3-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Intan Arah Timur",
+      "address": "Jl. Jend. Ahmad Yani Utara No.21, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.929157,
+      "lng": 112.64882,
+      "districtId": 1
+    },
+    {
+      "id": "dc90fd6f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Panji Suroso Arah Selatan",
+      "address": "Jl. Raden Panji Suroso No.21, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.935588,
+      "lng": 112.649718,
+      "districtId": 1
+    },
+    {
+      "id": "dc917fda-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Panji Suroso Arah Utara",
+      "address": "Jl. Raden Panji Suroso No.59a, Polowijen, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.943555,
+      "lng": 112.648303,
+      "districtId": 1
+    },
+    {
+      "id": "dd4086e7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raden Panji Suroso Arah Utara",
+      "address": "Jl. Blimbing Indah Megah No.1, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.936159,
+      "lng": 112.650375,
+      "districtId": 1
+    },
+    {
+      "id": "dc90fe89-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Rajasa Arah Barat",
+      "address": "Jl. Rajasa No.2012, Bumiayu, Kec. Kedungkandang, Kota Malang, Jawa Timur 65135, Indonesia",
+      "lat": -8.026586,
+      "lng": 112.642852,
+      "districtId": 3
+    },
+    {
+      "id": "dd407432-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Rajasa Arah Barat",
+      "address": "Jl. Rajasa No.8, Bumiayu, Kec. Kedungkandang, Kota Malang, Jawa Timur 65135, Indonesia",
+      "lat": -8.024473,
+      "lng": 112.633567,
+      "districtId": 3
+    },
+    {
+      "id": "dc91692f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Ranugrati Arah Barat",
+      "address": "Jl. Ranugrati No.39d, Sawojajar, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.980896,
+      "lng": 112.65356,
+      "districtId": 3
+    },
+    {
+      "id": "dc9101e0-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raya Balearjosari Arah Utara",
+      "address": "Unnamed Road, Balearjosari, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.92524,
+      "lng": 112.650938,
+      "districtId": 1
+    },
+    {
+      "id": "dd4072f9-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raya Cemorokandang Arah Barat",
+      "address": "Jl. Raya Cemorokandang No.7, Cemorokandang, Kec. Kedungkandang, Kota Malang, Jawa Timur 65138, Indonesia",
+      "lat": -7.979408,
+      "lng": 112.683419,
+      "districtId": 3
+    },
+    {
+      "id": "dc913bdc-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raya Cemorokandang Arah Timur",
+      "address": "Jl. Raya Madyopuro No.1, Cemorokandang, Kec. Kedungkandang, Kota Malang, Jawa Timur 65138, Indonesia",
+      "lat": -7.97966,
+      "lng": 112.68399,
+      "districtId": 3
+    },
+    {
+      "id": "dc9184b6-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raya Gadang Arah Selatan",
+      "address": "Jl. Satsui Tubun No.25, Gadang, Kec. Sukun, Kota Malang, Jawa Timur 65149, Indonesia",
+      "lat": -8.023031,
+      "lng": 112.627588,
+      "districtId": 4
+    },
+    {
+      "id": "dd408194-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Raya Langsep Arah Utara",
+      "address": "Jl. I.R. Rais No.569, Tanjungrejo, Kec. Sukun, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.983419,
+      "lng": 112.614375,
+      "districtId": 4
+    },
+    {
+      "id": "dd403ed8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. S. Supriadi Arah Selatan",
+      "address": "Jl. S. Supriadi No.151, Kebonsari, Kec. Sukun, Kota Malang, Jawa Timur 65149, Indonesia",
+      "lat": -8.020311,
+      "lng": 112.61901,
+      "districtId": 4
+    },
+    {
+      "id": "dc9170e9-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. S. Supriadi Arah Utara",
+      "address": "Jl. Klayatan III No.23, Bandungrejosari, Kec. Sukun, Kota Malang, Jawa Timur 65148, Indonesia",
+      "lat": -8.005971,
+      "lng": 112.618229,
+      "districtId": 4
+    },
+    {
+      "id": "dd404336-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. S. Supriadi Arah Utara",
+      "address": "Jl. S. Supriadi No.15-24, Kebonsari, Kec. Sukun, Kota Malang, Jawa Timur 65149, Indonesia",
+      "lat": -8.020245,
+      "lng": 112.619167,
+      "districtId": 4
+    },
+    {
+      "id": "dd409b8d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. S. Supriadi Arah Utara",
+      "address": "Jl. S. Supriadi No.46, Bandungrejosari, Kec. Sukun, Kota Malang, Jawa Timur 65147, Indonesia",
+      "lat": -8.000383,
+      "lng": 112.618145,
+      "districtId": 4
+    },
+    {
+      "id": "dc9155a1-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. S. Supriyadi (Arah Klaytan III)",
+      "address": "Jl.S.Supriadi No.41a, Bandungrejosari, Kec. Sukun, Kota Malang, Jawa Timur 65148, Indonesia",
+      "lat": -8.005856,
+      "lng": 112.618463,
+      "districtId": 4
+    },
+    {
+      "id": "dc917991-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. S. Supriyadi Arah Selatan (Klaytan III)",
+      "address": "Jl.S.Supriadi No.39, Sukun, Kec. Sukun, Kota Malang, Jawa Timur 65147, Indonesia",
+      "lat": -8.006165,
+      "lng": 112.618587,
+      "districtId": 4
+    },
+    {
+      "id": "dc9172a1-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sarangan Arah Barat",
+      "address": "Jl. Letjen Sutoyo No.25, Lowokwaru, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.961771,
+      "lng": 112.63611,
+      "districtId": 5
+    },
+    {
+      "id": "dc90eed3-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sarangan Arah Timur",
+      "address": "02, Jl. Mawar No.1C, Lowokwaru, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.958982,
+      "lng": 112.631187,
+      "districtId": 5
+    },
+    {
+      "id": "dc90c9ce-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Satsuit Tubun Arah Timur",
+      "address": "Jl. Nasional 23 No.24, Kebonsari, Kec. Sukun, Kota Malang, Jawa Timur 65149, Indonesia",
+      "lat": -8.020084,
+      "lng": 112.619103,
+      "districtId": 4
+    },
+    {
+      "id": "dc90cd47-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Semeru Arah Barat",
+      "address": "Permata Bank Bromo, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.975925,
+      "lng": 112.626859,
+      "districtId": 2
+    },
+    {
+      "id": "dd407496-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Semeru Arah Barat",
+      "address": "Jl. Semeru No.2, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65183, Indonesia",
+      "lat": -7.976413,
+      "lng": 112.629169,
+      "districtId": 2
+    },
+    {
+      "id": "dc90f2d7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Semeru Arah Timur",
+      "address": "Permata Bank Bromo, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.976013,
+      "lng": 112.627043,
+      "districtId": 2
+    },
+    {
+      "id": "dc915a91-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Semeru Arah Timur (Perpustakaan)",
+      "address": "Jl. Besar Ijen No.24, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.972448,
+      "lng": 112.621975,
+      "districtId": 2
+    },
+    {
+      "id": "dc91859a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sigura-Gura Arah Barat",
+      "address": "Jl. Bendungan Sutami No.1, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145, Indonesia",
+      "lat": -7.956789,
+      "lng": 112.612745,
+      "districtId": 5
+    },
+    {
+      "id": "dd40482f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Simpang Sulfat Arah Utara",
+      "address": "Jl. Simpang Sulfat Jl. Sulfat No.1, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur 65122, Indonesia",
+      "lat": -7.962993,
+      "lng": 112.654839,
+      "districtId": 1
+    },
+    {
+      "id": "dd404201-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Soekarno Hatta Arah Selatan",
+      "address": "Jl. Terusan Sudimoro No.2, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142, Indonesia",
+      "lat": -7.936734,
+      "lng": 112.626565,
+      "districtId": 5
+    },
+    {
+      "id": "dd409701-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Soekarno Hatta Arah Selatan",
+      "address": "Jl. Soekarno Hatta No.45b, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.942435,
+      "lng": 112.621711,
+      "districtId": 5
+    },
+    {
+      "id": "dd406b68-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Soekarno Hatta Arah Timur",
+      "address": "Ruko Center Point, Jl. Soekarno Hatta No.6, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142, Indonesia",
+      "lat": -7.93713,
+      "lng": 112.626156,
+      "districtId": 5
+    },
+    {
+      "id": "dc90fccc-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Soekarno Hatta Arah Utara",
+      "address": "Jl. Soekarno Hatta No.50, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.942196,
+      "lng": 112.621673,
+      "districtId": 5
+    },
+    {
+      "id": "dc9106ef-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Soekarno Hatta Arah Utara",
+      "address": "Jembatan, Jl. Soekarno Hatta, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.949244,
+      "lng": 112.615822,
+      "districtId": 5
+    },
+    {
+      "id": "dc910175-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. SP Sudarmo Arah Selatan",
+      "address": "Jl. Letnan Jenderal Sunandar Priyo Sudarmo No.31c, Keduyo, Purwantoro, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia",
+      "lat": -7.957221,
+      "lng": 112.644012,
+      "districtId": 1
+    },
+    {
+      "id": "dd4084c2-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sudirman Arah Selatan",
+      "address": "Jl. Patimura No.111, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973573,
+      "lng": 112.638511,
+      "districtId": 2
+    },
+    {
+      "id": "dc91337a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sudirman Arah Utara",
+      "address": "Jl. Panglima Sudirman No.27, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973647,
+      "lng": 112.638505,
+      "districtId": 1
+    },
+    {
+      "id": "dc90cbfe-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sulawesi Arah Selatan",
+      "address": "Jl. Sulawesi No.18, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.988078,
+      "lng": 112.625898,
+      "districtId": 2
+    },
+    {
+      "id": "dd405821-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sulawesi Arah Selatan",
+      "address": "Jl. Sulawesi No.1, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.98613,
+      "lng": 112.626559,
+      "districtId": 2
+    },
+    {
+      "id": "dd409209-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sumber Sari Arah Utara",
+      "address": "Jl. Veteran No.310, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145, Indonesia",
+      "lat": -7.956565,
+      "lng": 112.612714,
+      "districtId": 5
+    },
+    {
+      "id": "dd4054c8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Sutan Syahrir Arah Selatan",
+      "address": "Jl. Pasar Besar No.6, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.985333,
+      "lng": 112.630918,
+      "districtId": 2
+    },
+    {
+      "id": "dd4093c6-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. SW Pranoto Arah Utara",
+      "address": "Jl. Ade Irma Suryani No.3, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.985181,
+      "lng": 112.630945,
+      "districtId": 2
+    },
+    {
+      "id": "dc90f188-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Syarif Al Qodri Arah Selatan",
+      "address": "Jl. Syarif Al-Qodri No.28, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.98476,
+      "lng": 112.628797,
+      "districtId": 2
+    },
+    {
+      "id": "dd407ded-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Dieng Arah Barat",
+      "address": "UNMER Malang Park, Jl. Terusan Dieng, Pisang Candi, Sukun, Malang City, East Java 65146, Indonesia",
+      "lat": -7.973257,
+      "lng": 112.612811,
+      "districtId": 4
+    },
+    {
+      "id": "dc9163b7-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Ijen Arah Selatan",
+      "address": "Jl. Kawi No.46, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65116, Indonesia",
+      "lat": -7.975682,
+      "lng": 112.620434,
+      "districtId": 2
+    },
+    {
+      "id": "dc90cec0-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Sulfat Arah Barat",
+      "address": "Mangliyawan Jl. Kapi Woro No.44, Keduyo, Mangliawan, Kec. Pakis, Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.966293,
+      "lng": 112.659694,
+      "districtId": 3
+    },
+    {
+      "id": "dc91024f-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Sulfat Arah Barat",
+      "address": "01, Jl. Terusan Sulfat No.3, Sawojajar, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139, Indonesia",
+      "lat": -7.965288,
+      "lng": 112.657441,
+      "districtId": 3
+    },
+    {
+      "id": "dc910b73-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Sulfat Arah Barat",
+      "address": "Jl. Terusan Sulfat No.69, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.964824,
+      "lng": 112.657244,
+      "districtId": 1
+    },
+    {
+      "id": "dc90d802-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Sulfat Arah Timur",
+      "address": "Jl. Terusan Sulfat No.2, RT.01, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.963075,
+      "lng": 112.654868,
+      "districtId": 1
+    },
+    {
+      "id": "dc9180c4-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Sulfat Arah Timur",
+      "address": "Jl. Terusan Sulfat No.69, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.964925,
+      "lng": 112.657281,
+      "districtId": 1
+    },
+    {
+      "id": "dd407884-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Terusan Sulfat Arah Timur",
+      "address": "Jl. Terusan Sulfat No.5, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur 65122, Indonesia",
+      "lat": -7.965633,
+      "lng": 112.657568,
+      "districtId": 1
+    },
+    {
+      "id": "dd409db5-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tidar Arah Barat",
+      "address": "Jl. Raya Tidar No.1c, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65149, Indonesia",
+      "lat": -7.96713,
+      "lng": 112.61343,
+      "districtId": 4
+    },
+    {
+      "id": "dc90cf2d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tlogomas Arah Barat",
+      "address": "Jl. Raya Tlogomas No.14a, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.923995,
+      "lng": 112.598796,
+      "districtId": 5
+    },
+    {
+      "id": "dc9146e4-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tlogomas Arah Barat",
+      "address": "Jl. Tlogomas No.61, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.933166,
+      "lng": 112.603416,
+      "districtId": 5
+    },
+    {
+      "id": "dd4049de-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tlogomas Arah Barat",
+      "address": "Jl. Raya Tlogomas No.53, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.920434,
+      "lng": 112.594244,
+      "districtId": 5
+    },
+    {
+      "id": "dc917a09-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tlogomas Arah Timur",
+      "address": "Jl. Raya Tlogomas No.49, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.920615,
+      "lng": 112.59444,
+      "districtId": 5
+    },
+    {
+      "id": "dd406a2d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tlogomas Arah Timur",
+      "address": "Jl. Tlogomas No.61s, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144, Indonesia",
+      "lat": -7.933427,
+      "lng": 112.60361,
+      "districtId": 5
+    },
+    {
+      "id": "dd404cd8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Trunojoyo Arah Barat",
+      "address": "Jl. Embong Brantas No.1, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.980836,
+      "lng": 112.637844,
+      "districtId": 2
+    },
+    {
+      "id": "dc916b57-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Trunojoyo Arah Selatan",
+      "address": "Depan, Malang, Jl. Trunojoyo, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur, Indonesia",
+      "lat": -7.977778,
+      "lng": 112.636874,
+      "districtId": 2
+    },
+    {
+      "id": "dd408410-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Trunojoyo Arah Utara",
+      "address": "Jl. Trunojoyo No.81, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.97738,
+      "lng": 112.636828,
+      "districtId": 2
+    },
+    {
+      "id": "dc913517-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tugu Arah Selatan (Balaikota)",
+      "address": "Jl. Tugu No.1A, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.977325,
+      "lng": 112.634654,
+      "districtId": 2
+    },
+    {
+      "id": "dc917d11-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tugu Arah Utara",
+      "address": "Jl. Tugu No.3, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.976943,
+      "lng": 112.633411,
+      "districtId": 2
+    },
+    {
+      "id": "dd40975d-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tugu Arah Utara",
+      "address": "Jl. Tugu No.1, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.977087,
+      "lng": 112.634671,
+      "districtId": 2
+    },
+    {
+      "id": "dc915201-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Tumenggung Suryo Arah Utara",
+      "address": "Jl. R. Tumenggung Suryo No.18-2, Bunulrejo, Kec. Blimbing, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.966859,
+      "lng": 112.638586,
+      "districtId": 1
+    },
+    {
+      "id": "dd4085e2-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Untung Suropati Arah Timur",
+      "address": "Jl. Panglima Sudirman No.30, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.980907,
+      "lng": 112.637925,
+      "districtId": 1
+    },
+    {
+      "id": "dd40618c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Urip Sumoharjo Arah Barat",
+      "address": "Jl. Simpang Kesatrian No.6, Keduyo, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65121, Indonesia",
+      "lat": -7.977468,
+      "lng": 112.643427,
+      "districtId": 1
+    },
+    {
+      "id": "dd404e39-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Urip Sumoharjo Arah Timur",
+      "address": "PT AGF General Insurance Cabang Malang, Jl. Panglima Sudirman No.27, Kesatrian, Kec. Blimbing, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.973473,
+      "lng": 112.638406,
+      "districtId": 1
+    },
+    {
+      "id": "dc90ca53-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Veteran Arah Barat",
+      "address": "Jl. Bandung No.42, Penanggungan, Kec. Klojen, Kota Malang, Jawa Timur 65113, Indonesia",
+      "lat": -7.959938,
+      "lng": 112.621586,
+      "districtId": 2
+    },
+    {
+      "id": "dc9175af-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Veteran Arah Selatan",
+      "address": "Jl. Tangerang No.25, Penanggungan, Kec. Klojen, Kota Malang, Jawa Timur 65113, Indonesia",
+      "lat": -7.959838,
+      "lng": 112.621788,
+      "districtId": 2
+    },
+    {
+      "id": "dc9141d5-0892-11f1-a5f4-bc2411b5911e",
+      "name": "JL. Veteran Arah Timur",
+      "address": "Jl. Veteran No.37, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145, Indonesia",
+      "lat": -7.95654,
+      "lng": 112.613001,
+      "districtId": 5
+    },
+    {
+      "id": "dc910dec-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. W.R. Supratman Arah Barat",
+      "address": "Jl. Wage Rudolf Supratman No.12, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur 65111, Indonesia",
+      "lat": -7.966575,
+      "lng": 112.638146,
+      "districtId": 2
+    },
+    {
+      "id": "dc91836a-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Wahidin Arah Utara",
+      "address": "Jl. Wahidin Arah Utara",
+      "lat": -7.969144,
+      "lng": 112.636309,
+      "districtId": 2
+    },
+    {
+      "id": "dd409144-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. WR. Supratman Arah Selatan",
+      "address": "Jl. Jaksa Agung Suprapto No.72b, Rampal Celaket, Kec. Klojen, Kota Malang, Jawa Timur 65141, Indonesia",
+      "lat": -7.964562,
+      "lng": 112.63507,
+      "districtId": 2
+    },
+    {
+      "id": "dd40632c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Yulius Usman Arah Barat",
+      "address": "Ruko Sulawesi Indah, Jalan Sulawesi Blok 2A, Jl. Yulius Usman No. 29C, Kasin, Klojen, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.985987,
+      "lng": 112.626562,
+      "districtId": 2
+    },
+    {
+      "id": "dc90ea97-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Yulius Usman Arah Timur",
+      "address": "Jl. Yulius Usman No.32, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.985998,
+      "lng": 112.62662,
+      "districtId": 2
+    },
+    {
+      "id": "dc914b5c-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Yulius Usman Arah Timur",
+      "address": "Jl. Yulius Usman No.55, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117, Indonesia",
+      "lat": -7.985178,
+      "lng": 112.624753,
+      "districtId": 2
+    },
+    {
+      "id": "dd406afc-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Zainal Zakse Arah Barat",
+      "address": "Jl. Zaenal Zakse No.89, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65136, Indonesia",
+      "lat": -7.988709,
+      "lng": 112.638635,
+      "districtId": 1
+    },
+    {
+      "id": "dd406cd8-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Zainal Zakse Arah Timur",
+      "address": "Jl. Zaenal Zakse No.5, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65137, Indonesia",
+      "lat": -7.987194,
+      "lng": 112.635925,
+      "districtId": 1
+    },
+    {
+      "id": "dd406757-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Zainul Arifin Arah Selatan",
+      "address": "Jl. Zainul Arifin No.63, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.984569,
+      "lng": 112.63389,
+      "districtId": 2
+    },
+    {
+      "id": "dc90e4e0-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Jl. Zainul Arifin Arah Utara",
+      "address": "Jl. Zainul Arifin No.59, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65119, Indonesia",
+      "lat": -7.984251,
+      "lng": 112.634001,
+      "districtId": 2
+    },
+    {
+      "id": "dc913103-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Kampung Tridi",
+      "address": "Kampung Tridi",
+      "lat": -7.982162,
+      "lng": 112.638084,
+      "districtId": 1
+    },
+    {
+      "id": "dd405602-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Pertigaan Tunggulmas",
+      "address": "Jl. Raya Tlogomas",
+      "lat": -7.926334,
+      "lng": 112.601736,
+      "districtId": 5
+    },
+    {
+      "id": "dd4062bb-0892-11f1-a5f4-bc2411b5911e",
+      "name": "Taman Ijen 2",
+      "address": "Jl. Besar Ijen",
+      "lat": -7.966576,
+      "lng": 112.624263,
+      "districtId": 2
+    }
+  ]
+}
