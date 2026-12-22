@@ -124,6 +124,8 @@ Non-negotiable rules:
 - **Nearest cameras** (2026-12-22). Straight-line (haversine) distance; the 5 closest within 10 km, so a spot near the edge can list fewer than 5. Finding them clears the search and district filter and switches to "Semua", since the list is the closest of all cameras; any search, chip or tab change returns to the normal list. The map shows only those cameras plus a "you are here" dot, fitted to all of them. A timeout gets its own message, not "Izin lokasi ditolak", because the user may well have allowed it. The app stops waiting after 20 s, because a dismissed or ignored permission prompt never calls back.
 - **Toasts.** One at a time, shown for 3 s, in a live region. The viewer has its own region because an open modal dialog makes the rest of the page inert, so a toast outside it would be neither announced nor on top.
 - **Routing:** two routes (`/`, `/perbandingan`) with a minimal router, plus a Vercel SPA rewrite.
+- **Comparison page** (2026-12-22). The 4 issues: the map errors with `Invalid LatLng (NaN, …)` when a cluster is tapped; there is no search or district filter; camera details appear only on hover; a camera has no link of its own. Each sits next to the matching fix, and a closing note says live video still needs Diskominfo's permission. The text is in `src/data/comparison.ts`. The header links "Peta" and "Perbandingan" mark the current page; a switch in place moves focus to the page heading and updates the tab title.
+- **Tile preconnect** (2026-12-22). The map page's largest paint is a map tile, so `index.html` preconnects to the tile server (taken from `VITE_TILE_URL`). Measured with Lighthouse 13.9.1, mobile: map page Performance 90–91, comparison page 99, Accessibility 100 on both.
 - **Clustering:** `leaflet.markercluster`, set to spread markers out at the maximum zoom, with click handlers instead of hover popups.
 - **State:** React state plus a small hook for `localStorage`. No global state library.
 - **Pinned versions:** no `@latest` CDN imports. Everything is bundled from npm.
@@ -134,4 +136,5 @@ Non-negotiable rules:
 - [TBD] Vercel project name and URL (e.g. `pantau-malang.vercel.app`): it must not imply official status.
 - [TBD] How to refresh the snapshot: re-export by hand before sending the pitch, or freeze the 2026-12-21 data and state that date in the UI?
 - [TBD] Should the comparison page include screenshots of the official site's bugs, or text only?
+- [TBD] Only the `Invalid LatLng` crash is recorded as observed. Check the other 3 comparison issues (no search or filter, hover-only details, no per-camera link) on the official site before the pitch is sent.
 - [TBD] Who at Diskominfo receives the pitch, and through which channel (email, the LAPOR! complaint portal, a contact on social media)?

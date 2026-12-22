@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CameraMap, { type CameraMapHandle } from './components/CameraMap.tsx'
 import CameraPanel, { type ListTab } from './components/CameraPanel.tsx'
 import CameraViewer from './components/CameraViewer.tsx'
+import SiteHeader from './components/SiteHeader.tsx'
 import ToastRegion from './components/ToastRegion.tsx'
 import { snapshot } from './data/index.ts'
 import { countByDistrict, formatSnapshotDate, type Camera, type DistrictId } from './lib/cameras.ts'
@@ -193,18 +194,11 @@ export default function App() {
 
   return (
     <div className="flex h-dvh flex-col bg-slate-50 text-slate-900">
-      <header className="z-20 border-b border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-          <p className="text-lg font-bold tracking-tight">Pantau Malang</p>
-          <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
-            Konsep Tidak Resmi / Unofficial Redesign
-          </span>
-        </div>
-      </header>
+      <SiteHeader route="peta" />
 
       {/* Panel first in source order so keyboard users reach search before the map; shown below the map on phones. */}
       <main className="flex min-h-0 flex-1 flex-col-reverse lg:flex-row">
-        <h1 className="sr-only">Peta kamera lalu lintas Kota Malang</h1>
+        <h1 id="page-title" tabIndex={-1} className="sr-only">Peta kamera lalu lintas Kota Malang</h1>
         <CameraPanel
           query={query}
           resultsQuery={resultsQuery}

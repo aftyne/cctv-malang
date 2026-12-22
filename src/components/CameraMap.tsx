@@ -5,9 +5,10 @@ import { useEffect, useImperativeHandle, useReducer, useRef, type Ref } from 're
 import type { Camera } from '../lib/cameras.ts'
 import type { LatLng } from '../lib/distance.ts'
 import { initialTileState, tileReducer } from '../lib/tileStatus.ts'
+import { DEFAULT_TILE_URL } from '../lib/tileUrl.ts'
 
 // Swappable for testing the error state or moving to another tile provider.
-const TILE_URL = import.meta.env.VITE_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+const TILE_URL = import.meta.env.VITE_TILE_URL ?? DEFAULT_TILE_URL
 
 const CAMERA_SVG =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'
