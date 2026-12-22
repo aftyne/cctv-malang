@@ -3,6 +3,7 @@ import 'leaflet/dist/leaflet.css'
 import { MarkerClusterGroup } from 'leaflet.markercluster'
 import { useEffect, useImperativeHandle, useReducer, useRef, type Ref } from 'react'
 import type { Camera } from '../lib/cameras.ts'
+import type { LatLng } from '../lib/distance.ts'
 import { initialTileState, tileReducer } from '../lib/tileStatus.ts'
 
 // Swappable for testing the error state or moving to another tile provider.
@@ -33,6 +34,14 @@ function clusterIcon(count: number): L.DivIcon {
   })
 }
 
+// Not interactive and not focusable: the panel already says the list is measured from here.
+const USER_ICON = L.divIcon({
+  className: 'user-location',
+  html: '<span class="sr-only">Lokasi Anda</span>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
+
 // Close enough to see the street; markercluster still spreads cameras that share an intersection.
 const FOCUS_ZOOM = 18
 
@@ -43,8 +52,8 @@ function prefersReducedMotion(): boolean {
 export interface CameraMapHandle {
   /** Move to one camera and make sure its marker is shown, not hidden in a cluster. */
   flyTo: (camera: Camera) => void
-  /** Fit the view to a set of cameras. */
-  fitTo: (cameras: readonly Camera[]) => void
+  /** Fit the view to a set of cameras or other points. */
+  fitTo: (points: readonly LatLng[]) => void
 }
 
 interface Props {
@@ -52,11 +61,13 @@ interface Props {
   /** The subset currently shown on the map (search and district filter applied). */
   visible: readonly Camera[]
   attribution: string
+  /** The user's position while the nearest cameras are shown. */
+  userLocation?: LatLng | null
   onSelect: (camera: Camera) => void
   ref?: Ref<CameraMapHandle>
 }
 
-export default function CameraMap({ cameras, visible, attribution, onSelect, ref }: Props) {
+export default function CameraMap({ cameras, visible, attribution, userLocation = null, onSelect, ref }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const tileLayerRef = useRef<L.TileLayer | null>(null)
   const mapRef = useRef<L.Map | null>(null)
@@ -149,6 +160,18 @@ export default function CameraMap({ cameras, visible, attribution, onSelect, ref
     group.addLayers(visible.flatMap((c) => markers.get(c.id) ?? []))
   }, [visible])
 
+  const userLat = userLocation?.lat
+  const userLng = userLocation?.lng
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || userLat === undefined || userLng === undefined) return
+    const marker = L.marker([userLat, userLng], { icon: USER_ICON, interactive: false, keyboard: false, zIndexOffset: 1000 })
+    marker.addTo(map)
+    return () => {
+      marker.remove()
+    }
+  }, [userLat, userLng])
+
   useImperativeHandle(
     ref,
     () => ({
@@ -171,10 +194,10 @@ export default function CameraMap({ cameras, visible, attribution, onSelect, ref
         if (prefersReducedMotion()) map.setView(target, zoom, { animate: false })
         else map.flyTo(target, zoom, { duration: 0.8 })
       },
-      fitTo(targets) {
+      fitTo(points) {
         const map = mapRef.current
-        if (!map || targets.length === 0) return
-        const bounds = L.latLngBounds(targets.map((c) => [c.lat, c.lng]))
+        if (!map || points.length === 0) return
+        const bounds = L.latLngBounds(points.map((p) => [p.lat, p.lng]))
         map.fitBounds(bounds, { padding: [32, 32], maxZoom: 17, animate: !prefersReducedMotion() })
       },
     }),

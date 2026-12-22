@@ -57,7 +57,7 @@ Non-negotiable rules:
 | List / search | All cameras A–Z | n/a (data is bundled) | "Tidak ada kamera untuk '<query>'" plus a "Hapus pencarian" button | n/a |
 | Favourites tab | Starred cameras | n/a | "Belum ada favorit. Ketuk ★ di kamera mana pun." | `localStorage` unavailable: hide stars and show a one-line notice |
 | Viewer | Player + details | Spinner over the clip's poster until it plays | n/a | Clip fails to load, or hasn't started within 12 s: switch to the placeholder still, which keeps the "Mode Simulasi" label. Autoplay blocked (e.g. iOS Low Power Mode): poster with a play button |
-| Nearest | Button idle | "Mencari lokasi…" on the button | No camera within 10 km: "Tidak ada kamera dalam 10 km." | Permission denied or timeout: "Izin lokasi ditolak. Aktifkan lokasi di pengaturan browser." |
+| Nearest | Button idle | "Mencari lokasi…" on the button | No camera within 10 km: "Tidak ada kamera dalam 10 km." | Permission denied: "Izin lokasi ditolak. Aktifkan lokasi di pengaturan browser." Timeout or no fix: "Lokasi tidak ditemukan. Pastikan lokasi perangkat aktif, lalu coba lagi." |
 | Deep link | Viewer for `cam` | n/a | n/a | Unknown `cam`: open the map with the toast "Kamera tidak ditemukan" |
 
 ## Acceptance Criteria
@@ -121,6 +121,7 @@ Non-negotiable rules:
 - **Synthetic sample clip (2026-12-22).** Until Diskominfo approves showing a recorded feed, the clip is a drawn animation: coloured vehicles on a top-down road, with no faces, plates or government footage. It is 640×360, 12 s, H.264 Main, about 55 KB, and loops seamlessly. `scripts/make-sample-clip.sh` rebuilds it and its poster byte for byte. Using an approved recording later only means replacing `public/video/contoh-lalu-lintas.{mp4,jpg}`.
 - **Featured camera: Jl. Tugu Arah Selatan (Balaikota)** (2026-12-22), a recognisable spot for the pitch. It is set in `src/data/featured.ts`.
 - **Player accessibility.** A looping clip that starts by itself runs longer than 5 s, so it gets a pause button (WCAG 2.2.2). With `prefers-reduced-motion: reduce` it starts paused on its poster with a play button. If the browser blocks autoplay, the same play button appears instead of a frozen frame.
+- **Nearest cameras** (2026-12-22). Straight-line (haversine) distance; the 5 closest within 10 km, so a spot near the edge can list fewer than 5. Finding them clears the search and district filter and switches to "Semua", since the list is the closest of all cameras; any search, chip or tab change returns to the normal list. The map shows only those cameras plus a "you are here" dot, fitted to all of them. A timeout gets its own message, not "Izin lokasi ditolak", because the user may well have allowed it. The app stops waiting after 20 s, because a dismissed or ignored permission prompt never calls back.
 - **Toasts.** One at a time, shown for 3 s, in a live region. The viewer has its own region because an open modal dialog makes the rest of the page inert, so a toast outside it would be neither announced nor on top.
 - **Routing:** two routes (`/`, `/perbandingan`) with a minimal router, plus a Vercel SPA rewrite.
 - **Clustering:** `leaflet.markercluster`, set to spread markers out at the maximum zoom, with click handlers instead of hover popups.

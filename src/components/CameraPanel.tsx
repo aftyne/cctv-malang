@@ -1,6 +1,8 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { FEATURED_CAMERA_ID } from '../data/featured.ts'
 import { DISTRICTS, districtName, type Camera, type DistrictId } from '../lib/cameras.ts'
+import { formatKm } from '../lib/distance.ts'
+import { nearestFailureMessage, type NearestState } from '../lib/nearest.ts'
 import StarIcon from './StarIcon.tsx'
 
 export type ListTab = 'semua' | 'favorit'
@@ -23,6 +25,11 @@ interface Props {
   /** False when localStorage is blocked: stars are hidden and the Favorit tab says why. */
   favoritesAvailable: boolean
   onToggleFavorite: (camera: Camera) => void
+  /** While found, the list shows the nearest cameras with their distance instead of `results`. */
+  nearest: NearestState
+  onFindNearest: () => void
+  /** Back to the normal list, or dismiss a failure message. */
+  onCloseNearest: () => void
 }
 
 const TABS: { id: ListTab; label: string }[] = [
@@ -48,15 +55,34 @@ export default function CameraPanel({
   favoriteIds,
   favoritesAvailable,
   onToggleFavorite,
+  nearest,
+  onFindNearest,
+  onCloseNearest,
 }: Props) {
   const [expanded, setExpanded] = useState(false)
+  const [shownNearest, setShownNearest] = useState(nearest)
   const inputRef = useRef<HTMLInputElement>(null)
+  const nearestButtonRef = useRef<HTMLButtonElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef(new Map<ListTab, HTMLButtonElement>())
   const listId = useId()
   const inputId = useId()
   const tabIdPrefix = useId()
   const onFavorites = tab === 'favorit'
+  const locating = nearest.status === 'locating'
+  const nearby = nearest.status === 'found' ? nearest.results : null
+
+  // Open the list on phones when the nearest cameras arrive, so the distances are in view.
+  if (nearest !== shownNearest) {
+    setShownNearest(nearest)
+    if (nearest.status === 'found') setExpanded(true)
+  }
+
+  // The control that was clicked disappears with the results or the message; keep focus on the button that brought them.
+  const closeNearest = () => {
+    onCloseNearest()
+    nearestButtonRef.current?.focus()
+  }
 
   const changeQuery = (value: string) => {
     onQueryChange(value)
@@ -93,6 +119,52 @@ export default function CameraPanel({
       const next = stars[Math.min(index, stars.length - 1)] ?? tabRefs.current.get('favorit')
       next?.focus()
     })
+  }
+
+  const cameraRow = (camera: Camera, index: number, distanceKm?: number) => {
+    const starred = favoriteIds.has(camera.id)
+    return (
+      <li key={camera.id} className="flex">
+        <button
+          type="button"
+          onClick={() => onSelect(camera)}
+          className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
+        >
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-sm font-semibold text-slate-900">
+              {camera.name}
+              {camera.id === FEATURED_CAMERA_ID && (
+                <span className="ml-2 inline-block rounded bg-amber-100 px-1.5 py-px align-[1px] text-[11px] font-semibold text-amber-900">
+                  Video contoh
+                </span>
+              )}
+            </span>
+            <span className="line-clamp-1 text-xs text-slate-600">
+              Kec. {districtName(camera.districtId)}
+              {camera.address && ` · ${camera.address}`}
+            </span>
+          </span>
+          {distanceKm !== undefined && (
+            <span className={`shrink-0 text-sm font-semibold text-slate-900 tabular-nums ${favoritesAvailable ? '' : 'pr-4'}`}>
+              <span className="sr-only">, jarak </span>
+              {formatKm(distanceKm)}
+            </span>
+          )}
+        </button>
+        {favoritesAvailable && (
+          <button
+            type="button"
+            data-star
+            aria-pressed={starred}
+            aria-label={`Favorit: ${camera.name}`}
+            onClick={() => toggleFavorite(camera, index)}
+            className="grid w-12 shrink-0 place-items-center hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
+          >
+            <StarIcon filled={starred} />
+          </button>
+        )}
+      </li>
+    )
   }
 
   const unit = onFavorites ? 'favorit' : 'kamera'
@@ -188,40 +260,87 @@ export default function CameraPanel({
           )}
         </div>
 
-        <div
-          role="group"
-          aria-label="Saring per kecamatan"
-          className="relative -mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] lg:flex-wrap"
-        >
-          {DISTRICTS.map((d) => {
-            const pressed = district === d.id
-            return (
-              <button
-                key={d.id}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => onDistrictChange(pressed ? null : d.id)}
-                className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium ${FOCUS_RING} ${
-                  pressed
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                {d.name}
-                <span
-                  className={`rounded-full px-1.5 text-xs tabular-nums ${pressed ? 'bg-white/20' : 'bg-slate-100 text-slate-700'}`}
+        {/* Phones: one row that scrolls sideways. Desktop: the button on its own line, chips wrapping below. */}
+        <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] lg:flex-col lg:overflow-visible">
+          <button
+            ref={nearestButtonRef}
+            type="button"
+            aria-disabled={locating}
+            onClick={() => {
+              if (!locating) onFindNearest()
+            }}
+            className={`flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-blue-700 px-3 text-sm font-semibold text-blue-800 lg:w-full ${FOCUS_RING} ${
+              nearby ? 'bg-blue-100' : 'bg-blue-50 hover:bg-blue-100'
+            } ${locating ? 'cursor-progress' : ''}`}
+          >
+            {locating ? (
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="motion-safe:animate-spin">
+                <path d="M21 12a9 9 0 1 1-9-9" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+            )}
+            {locating ? 'Mencari lokasi…' : 'Kamera terdekat'}
+          </button>
+          <span aria-hidden="true" className="w-px shrink-0 bg-slate-200 lg:hidden" />
+          <div role="group" aria-label="Saring per kecamatan" className="flex gap-2 lg:flex-wrap">
+            {DISTRICTS.map((d) => {
+              const pressed = district === d.id
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => onDistrictChange(pressed ? null : d.id)}
+                  className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium ${FOCUS_RING} ${
+                    pressed
+                      ? 'border-slate-900 bg-slate-900 text-white'
+                      : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                  }`}
                 >
-                  {counts[d.id]}
-                  <span className="sr-only"> kamera</span>
-                </span>
-              </button>
-            )
-          })}
+                  {d.name}
+                  <span
+                    className={`rounded-full px-1.5 text-xs tabular-nums ${pressed ? 'bg-white/20' : 'bg-slate-100 text-slate-700'}`}
+                  >
+                    {counts[d.id]}
+                    <span className="sr-only"> kamera</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
+
+        {nearest.status === 'failed' && (
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 py-1 pr-1 pl-3 text-sm text-amber-950"
+          >
+            <p className="flex-1 py-1.5">{nearestFailureMessage(nearest.reason)}</p>
+            <button
+              type="button"
+              onClick={closeNearest}
+              aria-label="Tutup pesan"
+              className={`grid size-8 shrink-0 place-items-center rounded-md hover:bg-amber-100 ${FOCUS_RING}`}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        )}
 
         <div className="flex min-h-9 items-center justify-between gap-2">
           <p role="status" className="text-sm text-slate-700" data-testid="camera-total">
-            {filtered ? (
+            {nearby ? (
+              <>
+                <strong className="font-semibold text-slate-900">{nearby.length}</strong> kamera terdekat
+              </>
+            ) : filtered ? (
               <>
                 <strong className="font-semibold text-slate-900">{results.length}</strong> dari {total} {unit}
               </>
@@ -260,9 +379,25 @@ export default function CameraPanel({
         id={listId}
         role="tabpanel"
         aria-labelledby={`${tabIdPrefix}-${tab}`}
-        className={`min-h-0 flex-1 overflow-y-auto overscroll-contain ${expanded ? 'block' : 'hidden'} lg:block`}
+        className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain ${expanded ? 'block' : 'hidden'} lg:block`}
       >
-        {onFavorites && !favoritesAvailable ? (
+        {nearby ? (
+          <>
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-blue-50 py-1 pr-2 pl-4">
+              <p className="text-xs text-slate-700">Jarak garis lurus dari lokasi Anda</p>
+              <button
+                type="button"
+                onClick={closeNearest}
+                className={`h-9 shrink-0 rounded-md px-2 text-sm font-semibold text-blue-800 hover:bg-blue-100 ${FOCUS_RING}`}
+              >
+                Tampilkan semua
+              </button>
+            </div>
+            <ul aria-label="Kamera terdekat" className="divide-y divide-slate-100">
+              {nearby.map((n, index) => cameraRow(n.camera, index, n.distanceKm))}
+            </ul>
+          </>
+        ) : onFavorites && !favoritesAvailable ? (
           <p className="px-6 py-10 text-center text-sm text-slate-700">
             Favorit tidak tersedia: browser ini memblokir penyimpanan lokal.
           </p>
@@ -283,43 +418,7 @@ export default function CameraPanel({
           </div>
         ) : (
           <ul aria-label={onFavorites ? 'Daftar kamera favorit' : 'Daftar kamera'} className="divide-y divide-slate-100">
-            {results.map((camera, index) => {
-              const starred = favoriteIds.has(camera.id)
-              return (
-                <li key={camera.id} className="flex">
-                  <button
-                    type="button"
-                    onClick={() => onSelect(camera)}
-                    className="flex min-w-0 flex-1 flex-col gap-0.5 py-3 pl-4 text-left hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
-                  >
-                    <span className="text-sm font-semibold text-slate-900">
-                      {camera.name}
-                      {camera.id === FEATURED_CAMERA_ID && (
-                        <span className="ml-2 inline-block rounded bg-amber-100 px-1.5 py-px align-[1px] text-[11px] font-semibold text-amber-900">
-                          Video contoh
-                        </span>
-                      )}
-                    </span>
-                    <span className="line-clamp-1 text-xs text-slate-600">
-                      Kec. {districtName(camera.districtId)}
-                      {camera.address && ` · ${camera.address}`}
-                    </span>
-                  </button>
-                  {favoritesAvailable && (
-                    <button
-                      type="button"
-                      data-star
-                      aria-pressed={starred}
-                      aria-label={`Favorit: ${camera.name}`}
-                      onClick={() => toggleFavorite(camera, index)}
-                      className="grid w-12 shrink-0 place-items-center hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
-                    >
-                      <StarIcon filled={starred} />
-                    </button>
-                  )}
-                </li>
-              )
-            })}
+            {results.map((camera, index) => cameraRow(camera, index))}
           </ul>
         )}
       </div>

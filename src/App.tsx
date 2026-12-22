@@ -6,7 +6,9 @@ import ToastRegion from './components/ToastRegion.tsx'
 import { snapshot } from './data/index.ts'
 import { countByDistrict, formatSnapshotDate, type Camera, type DistrictId } from './lib/cameras.ts'
 import { cameraShareUrl, readCameraParam, withCameraParam } from './lib/deepLink.ts'
+import type { LatLng } from './lib/distance.ts'
 import { useFavorites } from './lib/favorites.ts'
+import { browserGeolocation, locateUser, nearestState, type NearestState } from './lib/nearest.ts'
 import { buildSearchIndex, filterByDistrict, searchCameras } from './lib/search.ts'
 import { browserShareEnv, shareOrCopy } from './lib/share.ts'
 import { useDebouncedValue } from './lib/useDebouncedValue.ts'
@@ -40,8 +42,10 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [district, setDistrict] = useState<DistrictId | null>(null)
   const [tab, setTab] = useState<ListTab>('semua')
+  const [nearest, setNearest] = useState<NearestState>({ status: 'idle' })
   const mapRef = useRef<CameraMapHandle>(null)
-  const pendingFit = useRef<readonly Camera[] | null>(null)
+  const pendingFit = useRef<readonly LatLng[] | null>(null)
+  const locateRequest = useRef(0)
   const deepLinkHandled = useRef(false)
   const favorites = useFavorites()
   const { toast, showToast } = useToast()
@@ -58,7 +62,35 @@ export default function App() {
     [searched, tab, favoriteIds],
   )
   const counts = useMemo(() => countByDistrict(matches), [matches])
-  const visible = useMemo(() => filterByDistrict(matches, district), [matches, district])
+  const filtered = useMemo(() => filterByDistrict(matches, district), [matches, district])
+  const nearby = nearest.status === 'found' ? nearest.results : null
+  // While the nearest cameras are listed, the map shows just those, like the list.
+  const visible = useMemo(() => nearby?.map((n) => n.camera) ?? filtered, [nearby, filtered])
+
+  // Stop showing nearest results (or waiting for them): a late answer from the browser is then ignored.
+  const leaveNearest = () => {
+    locateRequest.current++
+    setNearest({ status: 'idle' })
+  }
+
+  const findNearest = async () => {
+    const request = ++locateRequest.current
+    setNearest({ status: 'locating' })
+    const next = nearestState(snapshot.cameras, await locateUser(browserGeolocation()))
+    if (request !== locateRequest.current) return
+    setNearest(next)
+    if (next.status !== 'found') return
+    // The 5 closest of all cameras: clear what would otherwise contradict the list.
+    setQuery('')
+    setDistrict(null)
+    setTab('semua')
+    pendingFit.current = [next.origin, ...next.results.map((n) => n.camera)]
+  }
+
+  const closeNearest = () => {
+    if (nearest.status === 'found') pendingFit.current = filtered
+    leaveNearest()
+  }
 
   // The open viewer owns one history entry with the camera's ?cam= address, so the browser Back button closes it
   // and the address bar always holds a link to what's on screen.
@@ -75,7 +107,13 @@ export default function App() {
     [openCamera],
   )
 
+  const changeQuery = (next: string) => {
+    setQuery(next)
+    if (nearest.status !== 'idle') leaveNearest()
+  }
+
   const changeDistrict = (next: DistrictId | null) => {
+    leaveNearest()
     setDistrict(next)
     // Fit to what the map will show; if the search leaves nothing there, fit to the whole district instead.
     const shown = filterByDistrict(matches, next)
@@ -83,6 +121,7 @@ export default function App() {
   }
 
   const changeTab = (next: ListTab) => {
+    leaveNearest()
     setTab(next)
     if (next === 'favorit') {
       const starred = filterByDistrict(snapshot.cameras.filter((c) => favoriteIds.has(c.id)), district)
@@ -169,11 +208,11 @@ export default function App() {
         <CameraPanel
           query={query}
           resultsQuery={resultsQuery}
-          onQueryChange={setQuery}
+          onQueryChange={changeQuery}
           district={district}
           onDistrictChange={changeDistrict}
           counts={counts}
-          results={visible}
+          results={filtered}
           total={tab === 'favorit' ? favoriteIds.size : snapshot.cameras.length}
           onSelect={selectFromList}
           tab={tab}
@@ -181,6 +220,9 @@ export default function App() {
           favoriteIds={favoriteIds}
           favoritesAvailable={favorites.available}
           onToggleFavorite={toggleFavorite}
+          nearest={nearest}
+          onFindNearest={findNearest}
+          onCloseNearest={closeNearest}
         />
         <div className="relative isolate min-h-0 flex-1">
           <CameraMap
@@ -188,6 +230,7 @@ export default function App() {
             cameras={snapshot.cameras}
             visible={visible}
             attribution={ATTRIBUTION}
+            userLocation={nearest.status === 'found' ? nearest.origin : null}
             onSelect={openCamera}
           />
         </div>
