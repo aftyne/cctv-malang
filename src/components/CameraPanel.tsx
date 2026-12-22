@@ -37,7 +37,7 @@ const TABS: { id: ListTab; label: string }[] = [
   { id: 'favorit', label: 'Favorit' },
 ]
 
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900'
+const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
 
 // Bottom sheet below 1024px (list collapsible), side panel from 1024px (list always shown).
 export default function CameraPanel({
@@ -124,28 +124,32 @@ export default function CameraPanel({
   const cameraRow = (camera: Camera, index: number, distanceKm?: number) => {
     const starred = favoriteIds.has(camera.id)
     return (
-      <li key={camera.id} className="flex">
+      <li
+        key={camera.id}
+        className="flex rounded-control border border-line bg-surface hover:border-line-strong hover:bg-surface-subtle has-[[data-card]:focus-visible]:outline-2 has-[[data-card]:focus-visible]:-outline-offset-2 has-[[data-card]:focus-visible]:outline-select"
+      >
         <button
           type="button"
+          data-card
           onClick={() => onSelect(camera)}
-          className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-l-control py-[11px] pl-3 text-left focus-visible:outline-none"
         >
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-sm font-semibold text-slate-900">
+            <span className="text-sm font-semibold text-ink">
               {camera.name}
               {camera.id === FEATURED_CAMERA_ID && (
-                <span className="ml-2 inline-block rounded bg-amber-100 px-1.5 py-px align-[1px] text-[11px] font-semibold text-amber-900">
+                <span className="ml-2 inline-block rounded-full bg-select-soft px-1.5 py-px align-[1px] text-tag font-semibold text-select-ink">
                   Video contoh
                 </span>
               )}
             </span>
-            <span className="line-clamp-1 text-xs text-slate-600">
+            <span className="line-clamp-1 text-xs text-ink-muted">
               Kec. {districtName(camera.districtId)}
               {camera.address && ` · ${camera.address}`}
             </span>
           </span>
           {distanceKm !== undefined && (
-            <span className={`shrink-0 text-sm font-semibold text-slate-900 tabular-nums ${favoritesAvailable ? '' : 'pr-4'}`}>
+            <span className={`shrink-0 text-sm font-semibold text-ink tabular-nums ${favoritesAvailable ? '' : 'pr-3'}`}>
               <span className="sr-only">, jarak </span>
               {formatKm(distanceKm)}
             </span>
@@ -158,7 +162,7 @@ export default function CameraPanel({
             aria-pressed={starred}
             aria-label={`Favorit: ${camera.name}`}
             onClick={() => toggleFavorite(camera, index)}
-            className="grid w-12 shrink-0 place-items-center hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-900"
+            className="grid w-12 shrink-0 place-items-center rounded-r-control hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
           >
             <StarIcon filled={starred} />
           </button>
@@ -177,13 +181,13 @@ export default function CameraPanel({
   return (
     <aside
       aria-label="Cari dan daftar kamera"
-      className="relative z-10 -mt-4 flex max-h-[60dvh] flex-col rounded-t-2xl bg-white shadow-[0_-2px_12px_rgb(15_23_42/0.15)] lg:mt-0 lg:max-h-none lg:w-96 lg:shrink-0 lg:rounded-none lg:border-r lg:border-slate-200 lg:shadow-none"
+      className="relative z-10 -mt-4 flex max-h-[60dvh] flex-col rounded-t-card bg-surface shadow-sheet lg:mt-0 lg:max-h-none lg:w-96 lg:shrink-0 lg:rounded-none lg:border-r lg:border-line lg:shadow-none"
     >
-      <div className="flex flex-col gap-1.5 border-b border-slate-200 px-3 pt-2.5 pb-1 lg:gap-2 lg:px-4 lg:pt-3 lg:pb-2">
+      <div className="flex flex-col gap-1.5 rounded-t-card border-b border-line bg-surface-subtle px-3 pt-2.5 pb-1 lg:rounded-none lg:gap-2 lg:px-4 lg:pt-3 lg:pb-2">
         <div
           role="tablist"
           aria-label="Daftar"
-          className={`flex gap-1 rounded-lg bg-slate-100 p-0.5 lg:p-1 ${expanded ? '' : 'max-lg:[@media(max-height:40rem)]:hidden'}`}
+          className={`flex gap-1 rounded-control border border-line bg-surface p-px lg:p-1 ${expanded ? '' : 'max-lg:[@media(max-height:40rem)]:hidden'}`}
           onKeyDown={onTabKeyDown}
         >
           {TABS.map((t) => {
@@ -202,14 +206,16 @@ export default function CameraPanel({
                 aria-controls={listId}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectTab(t.id)}
-                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md text-sm font-semibold lg:h-9 ${FOCUS_RING} ${
-                  selected ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-700 hover:bg-slate-200'
+                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-inner text-sm lg:h-9 ${FOCUS_RING} ${
+                  selected ? 'bg-accent font-bold text-on-accent' : 'font-medium text-ink-muted hover:bg-surface-subtle'
                 }`}
               >
                 {t.id === 'favorit' && <StarIcon filled={selected && favoritesAvailable} size={16} />}
                 {t.label}
                 {t.id === 'favorit' && favoritesAvailable && favoriteIds.size > 0 && (
-                  <span className="rounded-full bg-slate-200 px-1.5 text-xs tabular-nums">{favoriteIds.size}</span>
+                  <span className={`rounded-full px-1.5 text-xs text-ink tabular-nums ${selected ? 'bg-surface' : 'bg-surface-muted'}`}>
+                    {favoriteIds.size}
+                  </span>
                 )}
               </button>
             )
@@ -229,7 +235,7 @@ export default function CameraPanel({
             strokeWidth="2"
             strokeLinecap="round"
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-subtle"
           >
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -249,14 +255,14 @@ export default function CameraPanel({
             placeholder="Cari nama jalan atau lokasi"
             autoComplete="off"
             enterKeyHint="search"
-            className="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 pr-11 pl-10 text-base lg:h-11 placeholder:text-slate-500 focus:border-slate-900 focus:bg-white focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="h-10 w-full rounded-control border border-line-strong bg-surface pr-11 pl-10 text-base lg:h-11 placeholder:text-ink-subtle focus:border-select focus:ring-3 focus:ring-select/25 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query !== '' && (
             <button
               type="button"
               onClick={clearQuery}
               aria-label="Hapus pencarian"
-              className={`absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-md text-slate-600 hover:bg-slate-200 ${FOCUS_RING}`}
+              className={`absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-inner text-ink-muted hover:bg-surface-muted ${FOCUS_RING}`}
             >
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12" />
@@ -274,16 +280,16 @@ export default function CameraPanel({
             onClick={() => {
               if (!locating) onFindNearest()
             }}
-            className={`flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-blue-700 px-3 text-sm font-semibold text-blue-800 lg:h-9 lg:w-full ${FOCUS_RING} ${
-              nearby ? 'bg-blue-100' : 'bg-blue-50 hover:bg-blue-100'
+            className={`flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-semibold lg:h-9 lg:w-full ${FOCUS_RING} ${
+              nearby ? 'border-select bg-select-soft text-select-ink' : 'border-line-strong bg-surface text-ink hover:bg-surface-subtle'
             } ${locating ? 'cursor-progress' : ''}`}
           >
             {locating ? (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="motion-safe:animate-spin">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="text-select-ink motion-safe:animate-spin">
                 <path d="M21 12a9 9 0 1 1-9-9" strokeLinecap="round" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="text-select-ink">
                 <circle cx="12" cy="12" r="7" />
                 <circle cx="12" cy="12" r="2.5" fill="currentColor" />
                 <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
@@ -291,7 +297,7 @@ export default function CameraPanel({
             )}
             {locating ? 'Mencari lokasi…' : 'Kamera terdekat'}
           </button>
-          <span aria-hidden="true" className="w-px shrink-0 bg-slate-200 lg:hidden" />
+          <span aria-hidden="true" className="w-px shrink-0 bg-line lg:hidden" />
           <div role="group" aria-label="Saring per kecamatan" className="flex gap-2 lg:flex-wrap">
             {DISTRICTS.map((d) => {
               const pressed = district === d.id
@@ -303,13 +309,13 @@ export default function CameraPanel({
                   onClick={() => onDistrictChange(pressed ? null : d.id)}
                   className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium lg:h-9 ${FOCUS_RING} ${
                     pressed
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                      ? 'border-accent-hover bg-accent text-on-accent'
+                      : 'border-line-strong bg-surface text-ink hover:bg-surface-subtle'
                   }`}
                 >
                   {d.name}
                   <span
-                    className={`rounded-full px-1.5 text-xs tabular-nums ${pressed ? 'bg-white/20' : 'bg-slate-100 text-slate-700'}`}
+                    className={`rounded-full px-1.5 text-xs tabular-nums ${pressed ? 'bg-ink text-surface' : 'bg-surface-muted text-ink-muted'}`}
                   >
                     {counts[d.id]}
                     <span className="sr-only"> kamera</span>
@@ -323,14 +329,14 @@ export default function CameraPanel({
         {nearest.status === 'failed' && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 py-1 pr-1 pl-3 text-sm text-amber-950"
+            className="flex items-start gap-2 rounded-control border border-warn-ink/20 bg-warn-soft py-1 pr-1 pl-3 text-sm text-warn-ink"
           >
             <p className="flex-1 py-1.5">{nearestFailureMessage(nearest.reason)}</p>
             <button
               type="button"
               onClick={closeNearest}
               aria-label="Tutup pesan"
-              className={`grid size-8 shrink-0 place-items-center rounded-md hover:bg-amber-100 ${FOCUS_RING}`}
+              className={`grid size-8 shrink-0 place-items-center rounded-inner hover:bg-warn-ink/10 ${FOCUS_RING}`}
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12" />
@@ -340,14 +346,14 @@ export default function CameraPanel({
         )}
 
         <div className="flex min-h-8 items-center justify-between gap-2 lg:min-h-9">
-          <p role="status" className="text-sm text-slate-700" data-testid="camera-total">
+          <p role="status" className="text-sm text-ink-muted tabular-nums" data-testid="camera-total">
             {nearby ? (
               <>
-                <strong className="font-semibold text-slate-900">{nearby.length}</strong> kamera terdekat
+                <strong className="font-semibold text-ink">{nearby.length}</strong> kamera terdekat
               </>
             ) : filtered ? (
               <>
-                <strong className="font-semibold text-slate-900">{results.length}</strong> dari {total} {unit}
+                <strong className="font-semibold text-ink">{results.length}</strong> dari {total} {unit}
               </>
             ) : (
               <>
@@ -360,7 +366,7 @@ export default function CameraPanel({
             aria-expanded={expanded}
             aria-controls={listId}
             onClick={() => setExpanded((v) => !v)}
-            className={`flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 lg:hidden ${FOCUS_RING}`}
+            className={`flex h-8 items-center gap-1 rounded-inner px-2 text-sm font-semibold text-ink hover:bg-surface-muted lg:hidden ${FOCUS_RING}`}
           >
             {expanded ? 'Sembunyikan daftar' : 'Lihat daftar'}
             <svg
@@ -388,41 +394,41 @@ export default function CameraPanel({
       >
         {nearby ? (
           <>
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-blue-50 py-1 pr-2 pl-4">
-              <p className="text-xs text-slate-700">Jarak garis lurus dari lokasi Anda</p>
+            <div className="flex items-center justify-between gap-2 border-b border-line bg-select-soft py-1 pr-2 pl-4">
+              <p className="text-xs text-ink-muted">Jarak garis lurus dari lokasi Anda</p>
               <button
                 type="button"
                 onClick={closeNearest}
-                className={`h-9 shrink-0 rounded-md px-2 text-sm font-semibold text-blue-800 hover:bg-blue-100 ${FOCUS_RING}`}
+                className={`h-9 shrink-0 rounded-inner px-2 text-sm font-semibold text-select-ink hover:bg-surface ${FOCUS_RING}`}
               >
                 Tampilkan semua
               </button>
             </div>
-            <ul aria-label="Kamera terdekat" className="divide-y divide-slate-100">
+            <ul aria-label="Kamera terdekat" className="flex flex-col gap-2 p-3">
               {nearby.map((n, index) => cameraRow(n.camera, index, n.distanceKm))}
             </ul>
           </>
         ) : onFavorites && !favoritesAvailable ? (
-          <p className="px-6 py-10 text-center text-sm text-slate-700">
+          <p className="px-6 py-10 text-center text-sm text-ink-muted">
             Favorit tidak tersedia: browser ini memblokir penyimpanan lokal.
           </p>
         ) : onFavorites && favoriteIds.size === 0 ? (
-          <p className="px-6 py-10 text-center text-sm text-slate-700">Belum ada favorit. Ketuk ★ di kamera mana pun.</p>
+          <p className="px-6 py-10 text-center text-sm text-ink-muted">Belum ada favorit. Ketuk ★ di kamera mana pun.</p>
         ) : results.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
-            <p className="text-sm text-slate-700">{emptyMessage}</p>
+            <p className="text-sm text-ink-muted">{emptyMessage}</p>
             {resultsQuery.trim() !== '' && (
               <button
                 type="button"
                 onClick={clearQuery}
-                className={`rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 ${FOCUS_RING}`}
+                className={`rounded-control bg-chrome-raised px-4 py-2.5 text-sm font-semibold text-on-chrome hover:bg-chrome-hover ${FOCUS_RING}`}
               >
                 Hapus pencarian
               </button>
             )}
           </div>
         ) : (
-          <ul aria-label={onFavorites ? 'Daftar kamera favorit' : 'Daftar kamera'} className="divide-y divide-slate-100">
+          <ul aria-label={onFavorites ? 'Daftar kamera favorit' : 'Daftar kamera'} className="flex flex-col gap-2 p-3">
             {results.map((camera, index) => cameraRow(camera, index))}
           </ul>
         )}

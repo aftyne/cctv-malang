@@ -193,7 +193,7 @@ export default function App() {
   }, [startLink, showToast])
 
   return (
-    <div className="flex h-dvh flex-col bg-slate-50 text-slate-900">
+    <div className="flex h-dvh flex-col bg-surface-subtle text-ink">
       <SiteHeader route="peta" />
 
       {/* Panel first in source order so keyboard users reach search before the map; shown below the map on phones. */}
