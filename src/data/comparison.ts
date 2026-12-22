@@ -19,12 +19,6 @@ export const COMPARISON: readonly ComparisonItem[] = [
     fix: 'Ketuk cluster untuk memperbesar peta, atau menyebarkan kamera yang berada di titik yang sama. Koordinat diperiksa saat data dibuat, sehingga peta tidak menerima titik yang rusak.',
   },
   {
-    id: 'pencarian',
-    title: 'Tidak ada pencarian atau filter kecamatan',
-    official: `Satu-satunya cara menemukan kamera adalah menggeser dan memperbesar peta, padahal ada ${TOTAL} kamera di 5 kecamatan.`,
-    fix: 'Ketik nama jalan atau alamat, misalnya “borobudur”, dan daftar serta peta langsung tersaring. Chip kecamatan mempersempit hasil, dan tombol “Kamera terdekat” menampilkan 5 kamera terdekat dari lokasi Anda.',
-  },
-  {
     id: 'hover',
     title: 'Detail kamera hanya muncul saat kursor diarahkan',
     official:
