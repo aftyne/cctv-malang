@@ -4,21 +4,21 @@ import { formatSnapshotDate } from '../lib/cameras.ts'
 import RouteLink from './RouteLink.tsx'
 import SiteHeader from './SiteHeader.tsx'
 
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900'
+const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
 
 export default function ComparisonPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-900">
+    <div className="flex min-h-dvh flex-col bg-surface-subtle text-ink">
       <SiteHeader route="perbandingan" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 lg:py-10">
         <h1
           id="page-title"
           tabIndex={-1}
-          className="text-2xl leading-tight font-bold tracking-tight outline-none lg:text-3xl"
+          className="text-2xl leading-tight font-bold tracking-heading outline-none lg:text-3xl"
         >
           Situs resmi dan Pantau Malang
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-slate-700">
+        <p className="mt-3 max-w-2xl text-base text-ink-muted">
           Kendala di situs CCTV resmi Kota Malang (cctv.malangkota.go.id), dan cara konsep ini mengatasi masing-masing.
           Data kamera di sini salinan dari daftar resmi; videonya masih simulasi.
         </p>
@@ -26,24 +26,27 @@ export default function ComparisonPage() {
         <ol className="mt-6 flex flex-col gap-4 lg:mt-8">
           {COMPARISON.map((item, i) => (
             <li key={item.id}>
-              <article aria-labelledby={`issue-${item.id}`} className="rounded-xl border border-slate-200 bg-white">
+              <article aria-labelledby={`issue-${item.id}`} className="rounded-card border border-line bg-surface">
                 <h2
                   id={`issue-${item.id}`}
-                  className="flex items-baseline gap-2 px-4 pt-4 text-lg leading-snug font-bold"
+                  className="flex items-start gap-3 px-4 pt-4 text-lg leading-snug font-bold tracking-heading"
                 >
-                  <span aria-hidden="true" className="text-slate-500">
-                    {i + 1}.
+                  <span
+                    aria-hidden="true"
+                    className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent tabular-nums"
+                  >
+                    {i + 1}
                   </span>
                   {item.title}
                 </h2>
                 <div className="grid gap-3 p-4 lg:grid-cols-2">
-                  <section className="rounded-lg bg-red-50 p-3">
-                    <h3 className="text-xs font-bold tracking-wide text-red-800 uppercase">Situs resmi</h3>
-                    <p className="mt-1 text-sm text-slate-800">{item.official}</p>
+                  <section className="rounded-control bg-danger-soft p-3">
+                    <h3 className="text-xs font-bold tracking-label text-danger-ink uppercase">Situs resmi</h3>
+                    <p className="mt-1 text-sm text-ink">{item.official}</p>
                   </section>
-                  <section className="rounded-lg bg-emerald-50 p-3">
-                    <h3 className="text-xs font-bold tracking-wide text-emerald-800 uppercase">Pantau Malang</h3>
-                    <p className="mt-1 text-sm text-slate-800">{item.fix}</p>
+                  <section className="rounded-control bg-success-soft p-3">
+                    <h3 className="text-xs font-bold tracking-label text-success-ink uppercase">Pantau Malang</h3>
+                    <p className="mt-1 text-sm text-ink">{item.fix}</p>
                   </section>
                 </div>
               </article>
@@ -53,12 +56,12 @@ export default function ComparisonPage() {
 
         <section
           aria-labelledby="next-step"
-          className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 lg:mt-8"
+          className="mt-6 rounded-card border border-accent-hover bg-accent-soft p-4 lg:mt-8"
         >
-          <h2 id="next-step" className="text-lg font-bold">
+          <h2 id="next-step" className="text-lg font-bold tracking-heading">
             Belum bisa ditiru: siaran langsung
           </h2>
-          <p className="mt-1 text-sm text-slate-800">
+          <p className="mt-1 text-sm text-ink">
             Semua penampil di konsep ini berlabel “Mode Simulasi” dan tidak mengambil video dari server resmi. Dengan
             izin atau akses API dari Diskominfo Kota Malang, penampil simulasi bisa diganti siaran langsung.
           </p>
@@ -66,7 +69,7 @@ export default function ComparisonPage() {
 
         <RouteLink
           to="peta"
-          className={`mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700 lg:mt-8 ${FOCUS_RING}`}
+          className={`mt-6 inline-flex h-11 items-center gap-2 rounded-control bg-chrome-raised px-4 text-sm font-semibold text-on-chrome hover:bg-chrome-hover lg:mt-8 ${FOCUS_RING}`}
         >
           <svg
             viewBox="0 0 24 24"
@@ -86,7 +89,7 @@ export default function ComparisonPage() {
       </main>
 
       <footer className="mx-auto w-full max-w-5xl px-4 pb-6">
-        <p className="border-t border-slate-200 pt-4 text-xs text-slate-600">
+        <p className="border-t border-line pt-4 text-xs text-ink-subtle">
           Data: {snapshot.source} · Data per {formatSnapshotDate(snapshot.snapshotDate)}
         </p>
       </footer>
