@@ -6,16 +6,19 @@ const NAV: { to: Route; label: string }[] = [
   { to: 'perbandingan', label: 'Perbandingan' },
 ]
 
-// Phones (down to 320px): the name and the links share a compact first row, the badge takes the second. One row from 640px.
+// Phones (down to 320px): the badge sits as a small line under the name, so the header stays one row beside the links.
+// From 640px it becomes the full bilingual pill next to the name.
 export default function SiteHeader({ route }: { route: Route }) {
   return (
     <header className="z-20 bg-chrome text-on-chrome">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 sm:gap-x-3 sm:px-4 sm:py-2">
-        <p className="text-base font-bold tracking-heading sm:text-lg">Pantau Malang</p>
-        <span className="order-last rounded-full border border-accent px-2 py-0.5 text-tag leading-4 font-semibold text-accent sm:order-none sm:px-3 sm:py-1 sm:text-xs">
-          Konsep Tidak Resmi / Unofficial Redesign
-        </span>
-        <nav aria-label="Navigasi utama" className="ml-auto">
+      <div className="flex items-center gap-x-2 px-3 py-1.5 sm:gap-x-3 sm:px-4 sm:py-2">
+        <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-3">
+          <p className="text-base leading-5 font-bold whitespace-nowrap tracking-heading sm:text-lg">Pantau Malang</p>
+          <span className="text-tag leading-3.5 font-semibold text-accent sm:rounded-full sm:border sm:border-accent sm:px-3 sm:py-1 sm:text-xs sm:leading-4">
+            Konsep Tidak Resmi<span className="sr-only sm:not-sr-only"> / Unofficial Redesign</span>
+          </span>
+        </div>
+        <nav aria-label="Navigasi utama" className="ml-auto shrink-0">
           <ul className="flex gap-1">
             {NAV.map(({ to, label }) => {
               const current = to === route

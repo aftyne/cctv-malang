@@ -59,7 +59,13 @@ export default function CameraPanel({
   onFindNearest,
   onCloseNearest,
 }: Props) {
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpandedState] = useState(false)
+  // True while the list is open only because the Favorit tab opened it: going back to Semua closes it again.
+  const [openedByFavorites, setOpenedByFavorites] = useState(false)
+  const setExpanded = (next: boolean) => {
+    setExpandedState(next)
+    setOpenedByFavorites(false)
+  }
   const [shownNearest, setShownNearest] = useState(nearest)
   const inputRef = useRef<HTMLInputElement>(null)
   const nearestButtonRef = useRef<HTMLButtonElement>(null)
@@ -96,7 +102,14 @@ export default function CameraPanel({
 
   const selectTab = (next: ListTab) => {
     onTabChange(next)
-    setExpanded(true)
+    if (next === 'favorit') {
+      if (!expanded) {
+        setExpandedState(true)
+        setOpenedByFavorites(true)
+      }
+    } else if (openedByFavorites) {
+      setExpanded(false)
+    }
   }
 
   // Tabs pattern: arrow keys move between tabs and select them.
@@ -365,7 +378,7 @@ export default function CameraPanel({
             type="button"
             aria-expanded={expanded}
             aria-controls={listId}
-            onClick={() => setExpanded((v) => !v)}
+            onClick={() => setExpanded(!expanded)}
             className={`flex h-8 items-center gap-1 rounded-inner px-2 text-sm font-semibold text-ink hover:bg-surface-muted lg:hidden ${FOCUS_RING}`}
           >
             {expanded ? 'Sembunyikan daftar' : 'Lihat daftar'}
