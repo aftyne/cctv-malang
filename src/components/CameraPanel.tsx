@@ -179,8 +179,13 @@ export default function CameraPanel({
       aria-label="Cari dan daftar kamera"
       className="relative z-10 -mt-4 flex max-h-[60dvh] flex-col rounded-t-2xl bg-white shadow-[0_-2px_12px_rgb(15_23_42/0.15)] lg:mt-0 lg:max-h-none lg:w-96 lg:shrink-0 lg:rounded-none lg:border-r lg:border-slate-200 lg:shadow-none"
     >
-      <div className="flex flex-col gap-2 border-b border-slate-200 px-4 pt-3 pb-2">
-        <div role="tablist" aria-label="Daftar" className="flex gap-1 rounded-lg bg-slate-100 p-1" onKeyDown={onTabKeyDown}>
+      <div className="flex flex-col gap-1.5 border-b border-slate-200 px-3 pt-2.5 pb-1 lg:gap-2 lg:px-4 lg:pt-3 lg:pb-2">
+        <div
+          role="tablist"
+          aria-label="Daftar"
+          className={`flex gap-1 rounded-lg bg-slate-100 p-0.5 lg:p-1 ${expanded ? '' : 'max-lg:[@media(max-height:40rem)]:hidden'}`}
+          onKeyDown={onTabKeyDown}
+        >
           {TABS.map((t) => {
             const selected = tab === t.id
             return (
@@ -197,7 +202,7 @@ export default function CameraPanel({
                 aria-controls={listId}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectTab(t.id)}
-                className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md text-sm font-semibold ${FOCUS_RING} ${
+                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md text-sm font-semibold lg:h-9 ${FOCUS_RING} ${
                   selected ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -244,7 +249,7 @@ export default function CameraPanel({
             placeholder="Cari nama jalan atau lokasi"
             autoComplete="off"
             enterKeyHint="search"
-            className="h-11 w-full rounded-lg border border-slate-300 bg-slate-50 pr-11 pl-10 text-base placeholder:text-slate-500 focus:border-slate-900 focus:bg-white focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 pr-11 pl-10 text-base lg:h-11 placeholder:text-slate-500 focus:border-slate-900 focus:bg-white focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query !== '' && (
             <button
@@ -261,7 +266,7 @@ export default function CameraPanel({
         </div>
 
         {/* Phones: one row that scrolls sideways. Desktop: the button on its own line, chips wrapping below. */}
-        <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] lg:flex-col lg:overflow-visible">
+        <div className="relative -mx-3 flex gap-2 overflow-x-auto px-3 py-0.5 [scrollbar-width:none] lg:-mx-4 lg:flex-col lg:overflow-visible lg:px-4 [&::-webkit-scrollbar]:hidden">
           <button
             ref={nearestButtonRef}
             type="button"
@@ -269,7 +274,7 @@ export default function CameraPanel({
             onClick={() => {
               if (!locating) onFindNearest()
             }}
-            className={`flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-blue-700 px-3 text-sm font-semibold text-blue-800 lg:w-full ${FOCUS_RING} ${
+            className={`flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-blue-700 px-3 text-sm font-semibold text-blue-800 lg:h-9 lg:w-full ${FOCUS_RING} ${
               nearby ? 'bg-blue-100' : 'bg-blue-50 hover:bg-blue-100'
             } ${locating ? 'cursor-progress' : ''}`}
           >
@@ -296,7 +301,7 @@ export default function CameraPanel({
                   type="button"
                   aria-pressed={pressed}
                   onClick={() => onDistrictChange(pressed ? null : d.id)}
-                  className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium ${FOCUS_RING} ${
+                  className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium lg:h-9 ${FOCUS_RING} ${
                     pressed
                       ? 'border-slate-900 bg-slate-900 text-white'
                       : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
@@ -334,7 +339,7 @@ export default function CameraPanel({
           </div>
         )}
 
-        <div className="flex min-h-9 items-center justify-between gap-2">
+        <div className="flex min-h-8 items-center justify-between gap-2 lg:min-h-9">
           <p role="status" className="text-sm text-slate-700" data-testid="camera-total">
             {nearby ? (
               <>
@@ -355,7 +360,7 @@ export default function CameraPanel({
             aria-expanded={expanded}
             aria-controls={listId}
             onClick={() => setExpanded((v) => !v)}
-            className={`flex h-9 items-center gap-1 rounded-md px-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 lg:hidden ${FOCUS_RING}`}
+            className={`flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 lg:hidden ${FOCUS_RING}`}
           >
             {expanded ? 'Sembunyikan daftar' : 'Lihat daftar'}
             <svg

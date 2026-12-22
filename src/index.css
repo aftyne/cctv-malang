@@ -67,6 +67,11 @@ dialog::backdrop {
   .leaflet-bottom {
     bottom: 1rem;
   }
+  /* Phones: smaller credit so it covers less of the map; it still wraps rather than being cut off. */
+  .leaflet-container .leaflet-control-attribution {
+    font-size: 10px;
+    line-height: 1.35;
+  }
 }
 
 /* Toasts fade in; no movement for people who ask for less. */
