@@ -62,8 +62,8 @@ export default function ComparisonPage() {
             Belum bisa ditiru: siaran langsung
           </h2>
           <p className="mt-1 text-sm text-ink">
-            Semua penampil di konsep ini berlabel “Mode Simulasi” dan tidak mengambil video dari server resmi. Dengan
-            izin atau akses API dari Diskominfo Kota Malang, penampil simulasi bisa diganti siaran langsung.
+            Semua live CCTV di konsep ini berlabel “Mode Simulasi” dan tidak mengambil video dari server resmi. Dengan
+            izin atau akses API dari Diskominfo Kota Malang, live CCTV simulasi bisa diganti siaran langsung.
           </p>
         </section>
 
