@@ -22,7 +22,7 @@ export default function SimulatedPlayer({ cameraName, clip }: Props) {
   const showClip = clip !== undefined && !failed
 
   return (
-    <figure className="relative aspect-video overflow-hidden rounded-lg bg-gradient-to-br from-slate-700 to-slate-900 text-slate-200">
+    <figure className="relative aspect-video overflow-hidden rounded-control bg-gradient-to-br from-chrome-hover to-chrome text-on-chrome-muted">
       {showClip ? (
         <SampleClip clip={clip} cameraName={cameraName} onFail={() => setFailed(true)} />
       ) : (
@@ -34,7 +34,7 @@ export default function SimulatedPlayer({ cameraName, clip }: Props) {
           <p className="line-clamp-2 text-sm font-medium">{cameraName}</p>
         </div>
       )}
-      <span className="absolute top-2 left-2 rounded bg-amber-400 px-2 py-0.5 text-xs font-bold tracking-wide text-amber-950 uppercase">
+      <span className="absolute top-2 left-2 rounded-full bg-sim-soft px-2 py-0.5 text-xs font-bold tracking-label text-sim-ink uppercase">
         Mode Simulasi
       </span>
       <figcaption className="absolute inset-x-0 bottom-0 bg-black/60 px-3 py-1.5 text-xs">
@@ -116,7 +116,7 @@ function SampleClip({ clip, cameraName, onFail }: { clip: Clip; cameraName: stri
       />
 
       {state === 'loading' && (
-        <div className="absolute inset-0 grid place-items-center bg-slate-900/40">
+        <div className="absolute inset-0 grid place-items-center bg-chrome/40">
           <span className="size-10 rounded-full border-4 border-white/30 border-t-white motion-safe:animate-spin" aria-hidden="true" />
           <span className="sr-only" role="status">
             Memuat video…
@@ -129,7 +129,7 @@ function SampleClip({ clip, cameraName, onFail }: { clip: Clip; cameraName: stri
           type="button"
           onClick={play}
           aria-label="Putar video"
-          className="absolute inset-0 m-auto grid size-16 place-items-center rounded-full bg-black/60 text-white hover:bg-black/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          className="absolute inset-0 m-auto grid size-16 place-items-center rounded-full bg-black/60 text-white hover:bg-black/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <svg {...ICON} width="32" height="32">
             <path d="M8 5v14l11-7z" />
@@ -142,7 +142,7 @@ function SampleClip({ clip, cameraName, onFail }: { clip: Clip; cameraName: stri
           type="button"
           onClick={() => ref.current?.pause()}
           aria-label="Jeda video"
-          className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <svg {...ICON} width="22" height="22">
             <path d="M6 5h4v14H6zM14 5h4v14h-4z" />

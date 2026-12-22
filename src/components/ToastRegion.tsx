@@ -11,7 +11,7 @@ export default function ToastRegion({ toast }: { toast: Toast | null }) {
       {toast && (
         <p
           key={toast.id}
-          className="toast max-w-sm rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+          className="toast max-w-sm rounded-control bg-chrome-raised px-4 py-2.5 text-sm font-medium text-on-chrome shadow-float"
         >
           {toast.message}
         </p>

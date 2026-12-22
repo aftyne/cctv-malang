@@ -99,38 +99,88 @@ dialog::backdrop {
 .camera-marker {
   display: grid;
   place-items: center;
-  border: 2px solid #fff;
+  border: 2px solid var(--color-pin-ring);
   border-radius: 9999px;
-  background: #1d4ed8;
-  color: #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  background: var(--color-pin);
+  color: var(--color-pin-ring);
+  box-shadow: var(--shadow-pin);
   cursor: pointer;
 }
+/* Clusters: dark pills with a camera icon and the count. */
 .camera-cluster {
-  display: grid;
-  place-items: center;
-  border: 3px solid rgb(255 255 255 / 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 3px solid color-mix(in srgb, var(--color-pin-ring) 90%, transparent);
   border-radius: 9999px;
-  background: #0f172a;
-  color: #fff;
-  font: 700 13px/1 ui-sans-serif, system-ui, sans-serif;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  background: var(--color-pin);
+  color: var(--color-pin-ring);
+  font: 700 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-pin);
   cursor: pointer;
 }
-/* "You are here": red so it can't be mistaken for a blue camera marker. */
+/* "You are here": red so it can't be mistaken for a dark camera pin. */
 .user-location {
-  border: 3px solid #fff;
+  border: 3px solid var(--color-pin-ring);
   border-radius: 9999px;
-  background: #dc2626;
+  background: var(--color-you);
   box-shadow:
-    0 0 0 6px rgb(220 38 38 / 0.25),
+    0 0 0 6px color-mix(in srgb, var(--color-you) 25%, transparent),
     0 1px 4px rgb(0 0 0 / 0.4);
   pointer-events: none;
 }
 .camera-marker:focus-visible,
 .camera-cluster:focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid var(--color-select);
   outline-offset: 2px;
+}
+
+/* Floating map controls: white, borderless, rounded, with a soft shadow. Position unchanged.
+   Selectors carry .leaflet-container so they outrank leaflet.css whatever the load order. */
+.leaflet-container .leaflet-bar {
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-float);
+}
+.leaflet-container .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.leaflet-container .leaflet-bar a:hover {
+  background: var(--color-surface-subtle);
+}
+.leaflet-container .leaflet-bar a:first-child {
+  border-top-left-radius: var(--radius-control);
+  border-top-right-radius: var(--radius-control);
+}
+.leaflet-container .leaflet-bar a:last-child {
+  border-bottom: 0;
+  border-bottom-left-radius: var(--radius-control);
+  border-bottom-right-radius: var(--radius-control);
+}
+.leaflet-container .leaflet-bar a.leaflet-disabled {
+  background: var(--color-surface-subtle);
+  color: var(--color-ink-subtle);
+}
+.leaflet-container .leaflet-bar a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.leaflet-container .leaflet-control-attribution {
+  border-top-left-radius: var(--radius-inner);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  color: var(--color-ink-muted);
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--color-select-ink);
 }
 
 /* Cluster split/merge animation (leaflet.markercluster 2.0 ships no layout CSS). */

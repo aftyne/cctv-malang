@@ -10,8 +10,10 @@ import { DEFAULT_TILE_URL } from '../lib/tileUrl.ts'
 // Swappable for testing the error state or moving to another tile provider.
 const TILE_URL = import.meta.env.VITE_TILE_URL ?? DEFAULT_TILE_URL
 
-const CAMERA_SVG =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'
+const cameraSvg = (size: number) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`
+const CAMERA_SVG = cameraSvg(18)
+const CLUSTER_SVG = cameraSvg(14)
 
 function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`)
@@ -26,12 +28,13 @@ function cameraIcon(name: string): L.DivIcon {
   })
 }
 
+// A pill that widens with the digit count; anchored at its centre (Leaflet's default for a divIcon).
 function clusterIcon(count: number): L.DivIcon {
-  const size = count < 10 ? 36 : count < 50 ? 44 : 52
+  const width = 44 + String(count).length * 8
   return L.divIcon({
     className: 'camera-cluster',
-    html: `<span>${count}</span>`,
-    iconSize: [size, size],
+    html: `${CLUSTER_SVG}<span>${count}</span>`,
+    iconSize: [width, 36],
   })
 }
 
@@ -212,10 +215,10 @@ export default function CameraMap({ cameras, visible, attribution, userLocation 
 
   return (
     <div className="absolute inset-0">
-      <div ref={containerRef} className="h-full w-full bg-slate-200" aria-label="Peta kamera" />
+      <div ref={containerRef} className="h-full w-full bg-line" aria-label="Peta kamera" />
 
       {tiles.status === 'loading' && (
-        <div className="pointer-events-none absolute inset-0 z-[400] animate-pulse bg-slate-200/70" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 z-[400] animate-pulse bg-line/70" aria-hidden="true" />
       )}
       {tiles.status === 'loading' && (
         <p className="sr-only" role="status">
@@ -226,13 +229,13 @@ export default function CameraMap({ cameras, visible, attribution, userLocation 
       {tiles.status === 'error' && (
         <div
           role="alert"
-          className="absolute inset-x-3 bottom-12 z-[1000] mx-auto flex max-w-md items-center justify-between gap-3 rounded-lg border border-red-200 bg-white px-4 py-3 text-sm shadow-md"
+          className="absolute inset-x-3 bottom-12 z-[1000] mx-auto flex max-w-md items-center justify-between gap-3 rounded-control border border-danger-ink/20 bg-surface px-4 py-3 text-sm text-ink shadow-float"
         >
           <span>Peta gagal dimuat. Periksa koneksi.</span>
           <button
             type="button"
             onClick={retry}
-            className="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            className="shrink-0 rounded-control bg-chrome-raised px-3 py-1.5 font-semibold text-on-chrome hover:bg-chrome-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Coba lagi
           </button>

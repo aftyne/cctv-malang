@@ -7,9 +7,11 @@ import StarIcon from './StarIcon.tsx'
 import ToastRegion from './ToastRegion.tsx'
 
 const OFFICIAL_PORTAL = 'https://cctv.malangkota.go.id/sebaran-cctv'
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900'
-const ACTION =
-  'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-semibold hover:bg-slate-50'
+const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
+const ACTION = 'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-control border px-4 text-sm font-semibold'
+const SECONDARY = 'border-line-strong bg-surface text-ink hover:bg-surface-subtle'
+const SECONDARY_PRESSED = 'border-accent-hover bg-accent-soft text-on-accent'
+const PRIMARY = 'border-chrome-raised bg-chrome-raised text-on-chrome hover:border-chrome-hover hover:bg-chrome-hover'
 
 interface Props {
   camera: Camera | null
@@ -62,7 +64,7 @@ export default function CameraViewer({ camera, onClosed, isFavorite, onToggleFav
       {...({ closedby: 'any' } as object)}
       aria-labelledby="viewer-title"
       onClose={onClosed}
-      className="viewer mx-0 mt-auto mb-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50 sm:m-auto sm:max-w-lg sm:rounded-2xl"
+      className="viewer mx-0 mt-auto mb-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-card bg-surface p-0 text-ink shadow-xl backdrop:bg-chrome/50 sm:m-auto sm:max-w-lg sm:rounded-card"
     >
       {camera && (
         <div className="flex flex-col gap-4 p-4">
@@ -70,10 +72,10 @@ export default function CameraViewer({ camera, onClosed, isFavorite, onToggleFav
 
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h1 id="viewer-title" className="text-lg leading-snug font-bold">
+              <h1 id="viewer-title" className="text-lg leading-snug font-bold tracking-heading">
                 {camera.name}
               </h1>
-              <p className="mt-1 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+              <p className="mt-1 inline-block rounded-full bg-surface-muted px-2 py-0.5 text-xs font-medium text-ink-neutral">
                 Kec. {districtName(camera.districtId)}
               </p>
             </div>
@@ -82,7 +84,7 @@ export default function CameraViewer({ camera, onClosed, isFavorite, onToggleFav
                 type="submit"
                 autoFocus
                 aria-label="Tutup"
-                className={`grid size-11 shrink-0 place-items-center rounded-full text-slate-600 hover:bg-slate-100 ${FOCUS_RING}`}
+                className={`grid size-11 shrink-0 place-items-center rounded-full border border-line text-ink-muted hover:bg-surface-muted ${FOCUS_RING}`}
               >
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M18 6 6 18M6 6l12 12" />
@@ -97,7 +99,7 @@ export default function CameraViewer({ camera, onClosed, isFavorite, onToggleFav
             clip={camera.id === FEATURED_CAMERA_ID ? SAMPLE_CLIP : undefined}
           />
 
-          {camera.address && <p className="text-sm text-slate-700">{camera.address}</p>}
+          {camera.address && <p className="text-sm text-ink-muted">{camera.address}</p>}
 
           <div className="flex gap-2">
             {onToggleFavorite && (
@@ -105,13 +107,13 @@ export default function CameraViewer({ camera, onClosed, isFavorite, onToggleFav
                 type="button"
                 aria-pressed={isFavorite}
                 onClick={() => onToggleFavorite(camera)}
-                className={`${ACTION} ${FOCUS_RING} ${isFavorite ? 'border-amber-400 bg-amber-50 hover:bg-amber-100' : ''}`}
+                className={`${ACTION} ${FOCUS_RING} ${isFavorite ? SECONDARY_PRESSED : SECONDARY}`}
               >
                 <StarIcon filled={isFavorite} />
                 Favorit
               </button>
             )}
-            <button type="button" onClick={() => onShare(camera)} className={`${ACTION} ${FOCUS_RING}`}>
+            <button type="button" onClick={() => onShare(camera)} className={`${ACTION} ${PRIMARY} ${FOCUS_RING}`}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3" />
                 <circle cx="6" cy="12" r="3" />
@@ -126,7 +128,7 @@ export default function CameraViewer({ camera, onClosed, isFavorite, onToggleFav
             href={OFFICIAL_PORTAL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-700 underline underline-offset-4 hover:bg-slate-50 ${FOCUS_RING}`}
+            className={`inline-flex items-center justify-center rounded-control px-4 py-2.5 text-sm font-semibold text-ink-muted underline underline-offset-4 hover:bg-surface-subtle ${FOCUS_RING}`}
           >
             Buka di situs resmi
             <span className="sr-only"> (tab baru)</span>
