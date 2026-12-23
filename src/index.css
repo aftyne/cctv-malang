@@ -50,12 +50,12 @@
   --color-ink-subtle: #6b7280;
   --color-ink-neutral: #374151;
 
-  /* Accent: yellow = active. Never text on white. */
-  --color-accent: #facc15;
-  --color-accent-hover: #eab308;
-  --color-accent-soft: #fef9c3;
+  /* Accent: light blue = active. Never text on white. */
+  --color-accent: #60a5fa;
+  --color-accent-hover: #3b82f6;
+  --color-accent-soft: #dbeafe;
   --color-on-accent: #111827;
-  --color-star-stroke: #a16207;
+  --color-star-stroke: #1d4ed8;
 
   /* Select: blue = selected / focused. `select` is for rings and borders only. */
   --color-select: #3b82f6;
@@ -63,14 +63,14 @@
   --color-select-soft: #eff6ff;
 
   /* Status pills */
-  --color-sim-soft: #fef3c7;
-  --color-sim-ink: #78350f;
+  --color-sim-soft: #dbeafe;
+  --color-sim-ink: #1e3a8a;
   --color-danger-soft: #fef2f2;
   --color-danger-ink: #991b1b;
   --color-success-soft: #ecfdf5;
   --color-success-ink: #065f46;
-  --color-warn-soft: #fefce8;
-  --color-warn-ink: #854d0e;
+  --color-warn-soft: #eff6ff;
+  --color-warn-ink: #1e40af;
 
   /* Map */
   --color-pin: #18181b;

@@ -2,7 +2,7 @@
 
 The rules for the visual rebrand. It changes how the app looks, not what it does: no route, behaviour, copy, ARIA, test or data change belongs here. References: `docs/refs/1.png`, `2.png`, `3.png` (a fleet-tracking dashboard: charcoal chrome, white cards, yellow active states, blue selection, dark map pins).
 
-What we take from the references: the charcoal chrome, white cards with hairline borders, yellow for "active", blue for "selected", dark pins and pill clusters on light tiles, generous radii, soft floating shadows.
+What we take from the references: the charcoal chrome, white cards with hairline borders, one colour for "active" (yellow in the references, light blue here), blue for "selected", dark pins and pill clusters on light tiles, generous radii, soft floating shadows.
 What we don't take: the left sidebar (our layout stays header + panel + map), avatars, the yellow-to-blue page gradient, route lines. The PRD layout (bottom sheet on phones, side panel from 1024px) is unchanged.
 
 ## Guardrails (checked after every pass)
@@ -56,15 +56,15 @@ Defined once in `src/index.css` under Tailwind v4 `@theme`, so they become utili
 | `ink-muted` | `#4B5563` | Secondary text, addresses (7.6:1 / 7.1:1) |
 | `ink-subtle` | `#6B7280` | Placeholders, captions, meta only (4.8:1 / 4.6:1). Never on anything darker than surface-subtle. |
 
-### Accent (yellow = "active")
+### Accent (light blue = "active")
 | Token | Value | Use |
 |---|---|---|
-| `accent` | `#FACC15` | Active tab, active district chip, current nav link, unofficial badge outline |
-| `accent-hover` | `#EAB308` | Hover/pressed on accent; border of active chips |
-| `accent-soft` | `#FEF9C3` | Favourited state of the viewer's Favorit button, comparison closing note |
-| `on-accent` | `#111827` | Text on accent (11.6:1), accent-hover (9.3:1), accent-soft (16.5:1) |
+| `accent` | `#60A5FA` | Active tab, active district chip, current nav link, unofficial badge outline |
+| `accent-hover` | `#3B82F6` | Hover/pressed on accent; border of active chips |
+| `accent-soft` | `#DBEAFE` | Favourited state of the viewer's Favorit button, comparison closing note |
+| `on-accent` | `#111827` | Text on accent (7.0:1), accent-hover (4.8:1), accent-soft (14.5:1) |
 
-Yellow is never used for text on white (1.5:1). Yellow text appears only on chrome (12.0:1).
+Accent is never used for text on white (2.5:1). Accent text appears only on chrome (7.2:1).
 
 ### Select (blue = "selected / focused")
 | Token | Value | Use |
@@ -76,12 +76,12 @@ Yellow is never used for text on white (1.5:1). Yellow text appears only on chro
 ### Status pills (soft pastel)
 | Token pair | Values | Ratio | Use |
 |---|---|---|---|
-| `sim-soft` / `sim-ink` | `#FEF3C7` / `#78350F` | 8.2:1 | "Mode Simulasi" label on the player |
+| `sim-soft` / `sim-ink` | `#DBEAFE` / `#1E3A8A` | 8.5:1 | "Mode Simulasi" label on the player |
 | `select-soft` / `select-ink` | `#EFF6FF` / `#1D4ED8` | 6.2:1 | "Video contoh" tag in the list |
 | `surface-muted` / `#374151` (`ink-neutral`) | `#F3F4F6` / `#374151` | 9.4:1 | "Kec. …" district pill in the viewer |
 | `danger-soft` / `danger-ink` | `#FEF2F2` / `#991B1B` | 7.6:1 | Comparison: "Situs resmi" panel, tile error border |
 | `success-soft` / `success-ink` | `#ECFDF5` / `#065F46` | 7.3:1 | Comparison: "Pantau Malang" panel |
-| `warn-soft` / `warn-ink` | `#FEFCE8` / `#854D0E` | 6.6:1 | Location failure message |
+| `warn-soft` / `warn-ink` | `#EFF6FF` / `#1E40AF` | 8.0:1 | Location failure message |
 
 ### Map-only
 | Token | Value | Use |
@@ -105,9 +105,9 @@ Yellow is never used for text on white (1.5:1). Yellow text appears only on chro
 
 ## Components
 
-**Header (`SiteHeader`).** `chrome` background, no bottom border. Wordmark "Pantau Malang" in `on-chrome`, 700. An optional 24px decorative mark (yellow rounded square with a dark camera glyph, `aria-hidden`) before it, only if 360px still fits on one row with the nav; it must not resemble a seal. Unofficial badge: transparent fill, 1px `accent` border, `accent` text (12.0:1), pill. Nav links: `on-chrome-muted`, hover `chrome-hover`; current page `accent` fill with `on-accent` text, `radius-inner`. Same heights and wrap rules as now.
+**Header (`SiteHeader`).** `chrome` background, no bottom border. Wordmark "Pantau Malang" in `on-chrome`, 700. An optional 24px decorative mark (accent rounded square with a dark camera glyph, `aria-hidden`) before it, only if 360px still fits on one row with the nav; it must not resemble a seal. Unofficial badge: transparent fill, 1px `accent` border, `accent` text (7.2:1), pill. Nav links: `on-chrome-muted`, hover `chrome-hover`; current page `accent` fill with `on-accent` text, `radius-inner`. Same heights and wrap rules as now.
 
-**Segmented tabs (Semua / Favorit).** Track: `surface` with 1px `line` border, `radius-control`, 4px padding. Selected segment: `accent` fill, `on-accent`, weight 700 (the weight change is the non-colour cue; yellow on white alone is only 1.5:1). Unselected: `ink-muted`, 500, hover `surface-subtle`. Favourite count badge: `surface` box with `ink` text inside the yellow segment (as in the references), `surface-muted` when unselected.
+**Segmented tabs (Semua / Favorit).** Track: `surface` with 1px `line` border, `radius-control`, 4px padding. Selected segment: `accent` fill, `on-accent`, weight 700 (the weight change is the non-colour cue; accent on white alone is only 2.5:1). Unselected: `ink-muted`, 500, hover `surface-subtle`. Favourite count badge: `surface` box with `ink` text inside the accent segment (as in the references), `surface-muted` when unselected.
 
 **Search.** `surface` fill, 1px `line-strong` border, `radius-control`, search icon `ink-subtle`, placeholder `ink-subtle`. Focus: border `select` plus a 3px `select`/25% halo. Clear button: `radius-inner`, hover `surface-muted`.
 
@@ -117,7 +117,7 @@ Yellow is never used for text on white (1.5:1). Yellow text appears only on chro
 
 **Camera list cards.** Each row becomes a card: `surface`, 1px `line` border, `radius-control`, 12px padding, 8px gap between cards, list inset 12px from the panel edge. Title `ink` 600 14px; "Video contoh" pill (`select-soft` / `select-ink`, 11px, 600, pill); meta line `ink-muted` 12px; distance right-aligned, `ink` 600, tabular. Star button stays a separate 48px-wide button inside the card's right edge. Hover: `surface-subtle` fill, `line-strong` border. Focus on the card button: 2px `select` ring on the whole card. There is no persistent "selected camera" today (the viewer covers the list while a camera is open), so the blue ring marks keyboard focus, which returns to the card when the viewer closes. A persistent "last opened" highlight would be new behaviour and is out of scope.
 
-**Star.** Filled: `accent` fill with `#A16207` stroke (4.9:1 on white). Empty: `ink-subtle` stroke.
+**Star.** Filled: `accent` fill with `#1D4ED8` stroke (6.7:1 on white). Empty: `ink-subtle` stroke.
 
 **Primary button** ("Hapus pencarian", "Coba lagi", "Bagikan", "Kembali ke peta"): `chrome-raised` fill, `on-chrome` text, `radius-control`, hover `chrome-hover`. **Secondary button** (viewer "Favorit"): `surface`, 1px `line-strong`, `ink`; pressed: `accent-soft` fill, `accent-hover` border.
 
